@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"example.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="Gridea在配置“远程同步”-“CNAME”时，一定记得配置CDN域名。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Gridea配置坑之域名">
+<meta property="og:url" content="http://example.com/2026/gridea-cname.html">
+<meta property="og:site_name" content="木鱼琐语">
+<meta property="og:description" content="Gridea在配置“远程同步”-“CNAME”时，一定记得配置CDN域名。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-04-07T12:13:38.000Z">
+<meta property="article:modified_time" content="2026-04-07T12:13:38.000Z">
+<meta property="article:author" content="木鱼精灵">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="http://example.com/2026/gridea-cname">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://example.com/2026/gridea-cname.html","path":"/2026/gridea-cname.html","title":"Gridea配置坑之域名"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Gridea配置坑之域名 | 木鱼琐语</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">木鱼琐语</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">木鱼精灵的Blog</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+  </div>
+</div>
+
+
+
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%96%91%E9%97%AE"><span class="nav-number">1.</span> <span class="nav-text">疑问</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%AE%A4%E8%AF%86"><span class="nav-number">2.</span> <span class="nav-text">认识</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%BF%9B%E9%98%B6"><span class="nav-number">3.</span> <span class="nav-text">进阶</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Tips"><span class="nav-number">4.</span> <span class="nav-text">Tips</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%BB%93%E8%AE%BA"><span class="nav-number">5.</span> <span class="nav-text">结论</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">木鱼精灵</p>
+  <div class="site-description" itemprop="description">用自然码的系统管理员</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">85</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://example.com/2026/gridea-cname.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="木鱼精灵">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="木鱼琐语">
+      <meta itemprop="description" content="用自然码的系统管理员">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Gridea配置坑之域名 | 木鱼琐语">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Gridea配置坑之域名
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-04-07 20:13:38" itemprop="dateCreated datePublished" datetime="2026-04-07T20:13:38+08:00">2026-04-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/it/" itemprop="url" rel="index"><span itemprop="name">it</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>Gridea在配置“远程同步”-“CNAME”时，一定记得配置CDN域名。</p>
+<span id="more"></span>
+<hr>
+<h1 id="疑问"><a href="#疑问" class="headerlink" title="疑问"></a>疑问</h1><p>之前在<a target="_blank" rel="noopener" href="https://mysay.muyu.org/post/gridea-he-github-diao-tong/">《Gridea和GitHub调通》</a>提出了疑问：</p>
+<blockquote>
+<p>远程同步配置有CNAME选项，一定要CNAME到GitHub绑定的域名，因为Gridea要覆写根目录下的CNAME文件，如果配置不正确，GitHub绑定的域名将无法访问。<br>我未理解的结果：我使用了EdgeOne加速，理论上将，如果直接访问GitHub，应该就是原生站点，结果访问原生站点，页面也会转到CDN的域名，暂时没有搞懂。不过结果是好的：速度快。</p>
+</blockquote>
+<h1 id="认识"><a href="#认识" class="headerlink" title="认识"></a>认识</h1><p>通过实践的新认识：</p>
+<ol>
+<li>CNAME文件：为了让GitHub知道该用哪个域名来访问您的网站，需要在仓库的特定位置放置一个名为CNAME（注意，文件名必须全部大写，且无后缀）的文件。这个文件是关键配置，其作用包括：告诉GitHub“我是谁”。文件内只包含一个域名（如：blog.yourdomain.com）。GitHub Pages系统会优先读取此文件来确定网站的自定义域名，其优先级高于在GitHub网页端的设置。每个GitHub Pages仓库的CNAME文件只能指定一个主域名。如果需要多个域名访问，需要在DNS服务商层面进行转发配置。</li>
+<li>双向同步：您既可以在GitHub仓库设置中填写域名自动生成此文件，也可以手动创建并提交，GitHub会自动检测并同步。实践证明：CNAME文件修改后，GitHub Pages-Pages-CustomDomain会自动更新。</li>
+</ol>
+<h1 id="进阶"><a href="#进阶" class="headerlink" title="进阶"></a>进阶</h1><ol>
+<li>如果在Gridea的远程同步配置-CNAME选项，从应用来看，仅有的作用就是写Github的CNAME文件，并不会在生成静态页面时有任何作用。所以一般这里配置GitHub绑定域名，是标准操作，没有问题。</li>
+<li>但如果使用了CDN加速，那么访问CDN网站的域名，首页是没问题，CDN加速成功。但点击页面链接时，Gridea使用的是GitHub原生域名（name.github.io）。如果此时网络正常，GitHub会返回绑定域名的URL，但实际上，此时访问的是GitHub，CDN是被架空的；如果此时网络不正常，直接反馈name.github.io访问失败。</li>
+<li>如果在Gridea的远程同步配置-CNAME选项，配置了CDN域名，这就有意思了。首页是没问题，CDN加速成功。点击页面链接时，访问GitHub原生域名（name.github.io）。如果此时网络正常，GitHub会返回绑定域名的URL（注意，此时GitHub绑定的域名是CDN域名），所以实际上是访问的CDN；如果此时网络不正常，直接反馈name.github.io访问失败。有个小问题：Custom domain会提示DNS Check in Progress——必然的，域名解析到了CDN，自然不会解析到GitHub。</li>
+<li>问题根源：Gridea在生成页面时，应当使用CNAME嵌入页面URL，而非使用GitHub原生域名（name.github.io）。这样，如果访问GitHubPages原生域名，除首页外，博页面访问都将提交到CDN，相当于被架空；如果直接访问CDN域名，则更不存在问题。流程就是：Gridea提交页面到GitHubPages，CDN从GitHubPages抓取页面，用户通过CDN域名访问。GitHubPages就是一个仓库的作用。</li>
+</ol>
+<h1 id="Tips"><a href="#Tips" class="headerlink" title="Tips"></a>Tips</h1><p>由于域名解析和CDN的问题，直接访问GitHub，页面也会转到CDN的域名，应该是DNS缓存和CDN缓存的问题。<br>相信自己，时间过了就应该不存在这个问题了。</p>
+<h1 id="结论"><a href="#结论" class="headerlink" title="结论"></a>结论</h1><p>Gridea远程同步配置CNAME选项，配置CDN域名。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/wordpress-cf.html" rel="prev" title="动态网站（WordPress）静态化">
+                  <i class="fa fa-angle-left"></i> 动态网站（WordPress）静态化
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/ali-oss-cert.html" rel="next" title="为阿里云OSS申请了证书">
+                  为阿里云OSS申请了证书 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">木鱼精灵</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

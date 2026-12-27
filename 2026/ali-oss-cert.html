@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"example.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="浏览器的“混合内容”（Mixed Content）策略主要是为了保护 HTTPS 页面的安全。它禁止 HTTPS 页面加载 HTTP 子资源，因为这会让加密页面混入不安全的内容，存在中间人攻击风险。 反过来，HTTP 页面加载 HTTPS 资源是安全的（相当于从不安全的页面主动连接安全的资源），浏览器不会阻止这种请求。因此，图片能正常加载并显示。 所以：图片统一使用 HTTPS 或协议相对路径（">
+<meta property="og:type" content="article">
+<meta property="og:title" content="为阿里云OSS申请了证书">
+<meta property="og:url" content="http://example.com/2026/ali-oss-cert.html">
+<meta property="og:site_name" content="木鱼琐语">
+<meta property="og:description" content="浏览器的“混合内容”（Mixed Content）策略主要是为了保护 HTTPS 页面的安全。它禁止 HTTPS 页面加载 HTTP 子资源，因为这会让加密页面混入不安全的内容，存在中间人攻击风险。 反过来，HTTP 页面加载 HTTPS 资源是安全的（相当于从不安全的页面主动连接安全的资源），浏览器不会阻止这种请求。因此，图片能正常加载并显示。 所以：图片统一使用 HTTPS 或协议相对路径（">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-04-08T11:35:51.000Z">
+<meta property="article:modified_time" content="2026-04-08T11:35:51.000Z">
+<meta property="article:author" content="木鱼精灵">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="http://example.com/2026/ali-oss-cert">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://example.com/2026/ali-oss-cert.html","path":"/2026/ali-oss-cert.html","title":"为阿里云OSS申请了证书"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>为阿里云OSS申请了证书 | 木鱼琐语</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">木鱼琐语</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">木鱼精灵的Blog</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+  </div>
+</div>
+
+
+
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E5%8E%9F%E5%9B%A0%E5%88%86%E6%9E%90"><span class="nav-number">1.</span> <span class="nav-text">一、原因分析</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88%EF%BC%88OSS%E6%9C%AC%E8%BA%AB%E6%94%AF%E6%8C%81HTTPS%EF%BC%89"><span class="nav-number">2.</span> <span class="nav-text">二、解决方案（OSS本身支持HTTPS）</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%9A%80-%E6%96%B9%E6%A1%88%E4%B8%80%EF%BC%9A%E5%88%A9%E7%94%A8-Cloudflare-%E7%9A%84-%E2%80%9C%E8%87%AA%E5%8A%A8-HTTPS-%E9%87%8D%E5%86%99%E2%80%9D%EF%BC%88Automatic-HTTPS-Rewrites%EF%BC%89"><span class="nav-number">2.1.</span> <span class="nav-text">🚀 方案一：利用 Cloudflare 的 “自动 HTTPS 重写”（Automatic HTTPS Rewrites）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%9A%80-%E6%96%B9%E6%A1%88%E4%BA%8C%EF%BC%9A%E4%BB%8E%E6%BA%90%E5%A4%B4%E4%BF%AE%E5%A4%8D%E2%80%94%E2%80%94%E4%BF%AE%E6%94%B9%E9%A1%B5%E9%9D%A2%E4%B8%AD%E7%9A%84%E5%9B%BE%E7%89%87%E9%93%BE%E6%8E%A5"><span class="nav-number">2.2.</span> <span class="nav-text">🚀 方案二：从源头修复——修改页面中的图片链接</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%9A%80-%E6%96%B9%E6%A1%88%E4%B8%89%EF%BC%9A%E4%BD%BF%E7%94%A8%E6%B5%8F%E8%A7%88%E5%99%A8%E7%AB%AF%E4%B8%80%E9%94%AE%E5%8D%87%E7%BA%A7%E6%8C%87%E4%BB%A4%EF%BC%88upgrade-insecure-requests%EF%BC%89"><span class="nav-number">2.3.</span> <span class="nav-text">🚀 方案三：使用浏览器端一键升级指令（upgrade-insecure-requests）</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%B8%BA%E9%98%BF%E9%87%8C%E4%BA%91-OSS-%E5%9B%BE%E7%89%87%E6%9C%8D%E5%8A%A1%E9%85%8D%E7%BD%AE-HTTPS"><span class="nav-number">3.</span> <span class="nav-text">三、为阿里云 OSS 图片服务配置 HTTPS</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%B9%E5%BC%8F%E4%B8%80%EF%BC%9A%E7%9B%B4%E6%8E%A5%E4%BD%BF%E7%94%A8-OSS-%E6%8F%90%E4%BE%9B%E7%9A%84%E5%8E%9F%E7%94%9F-HTTPS-%E5%9F%9F%E5%90%8D"><span class="nav-number">3.1.</span> <span class="nav-text">方式一：直接使用 OSS 提供的原生 HTTPS 域名</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%B9%E5%BC%8F%E4%BA%8C%EF%BC%9A%E7%BB%91%E5%AE%9A%E8%87%AA%E5%AE%9A%E4%B9%89%E5%9F%9F%E5%90%8D%E5%B9%B6%E9%85%8D%E7%BD%AE-SSL-%E8%AF%81%E4%B9%A6%EF%BC%88%E6%8E%A8%E8%8D%90%EF%BC%89"><span class="nav-number">3.2.</span> <span class="nav-text">方式二：绑定自定义域名并配置 SSL 证书（推荐）</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%9B%E3%80%81-%E5%85%B6%E4%BB%96%E5%8F%AF%E9%80%89%E6%96%B9%E6%A1%88"><span class="nav-number">4.</span> <span class="nav-text">四、 其他可选方案</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%85%B6%E4%BB%96%E5%BA%94%E7%94%A8%E6%83%85%E5%BD%A2"><span class="nav-number">5.</span> <span class="nav-text">五、其他应用情形</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8E%9F%E5%9B%A0%EF%BC%9A%E6%B7%B7%E5%90%88%E5%86%85%E5%AE%B9%E7%9A%84%E5%AE%89%E5%85%A8%E7%AD%96%E7%95%A5%E6%98%AF%E5%8D%95%E5%90%91%E7%9A%84"><span class="nav-number">5.1.</span> <span class="nav-text">原因：混合内容的安全策略是单向的</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9C%80%E8%A6%81%E6%B3%A8%E6%84%8F%E7%9A%84%E5%87%A0%E7%82%B9"><span class="nav-number">5.2.</span> <span class="nav-text">需要注意的几点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BB%BA%E8%AE%AE"><span class="nav-number">5.3.</span> <span class="nav-text">建议</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">木鱼精灵</p>
+  <div class="site-description" itemprop="description">用自然码的系统管理员</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">85</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://example.com/2026/ali-oss-cert.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="木鱼精灵">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="木鱼琐语">
+      <meta itemprop="description" content="用自然码的系统管理员">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="为阿里云OSS申请了证书 | 木鱼琐语">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          为阿里云OSS申请了证书
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-04-08 19:35:51" itemprop="dateCreated datePublished" datetime="2026-04-08T19:35:51+08:00">2026-04-08</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/it/" itemprop="url" rel="index"><span itemprop="name">it</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><ul>
+<li>浏览器的“混合内容”（Mixed Content）策略主要是为了保护 <strong>HTTPS 页面</strong>的安全。它禁止 HTTPS 页面加载 HTTP 子资源，因为这会让加密页面混入不安全的内容，存在中间人攻击风险。</li>
+<li>反过来，<strong>HTTP 页面加载 HTTPS 资源是安全的</strong>（相当于从不安全的页面主动连接安全的资源），浏览器不会阻止这种请求。因此，图片能正常加载并显示。</li>
+<li>所以：图片统一使用 HTTPS 或协议相对路径（<code>//your-oss-url.com/image.jpg</code>），这样无论主站是 HTTP 还是 HTTPS 都能自适应。</li>
+</ul>
+<span id="more"></span>
+<hr>
+<p>托管在CloudFlare的静态站点blog.muyu.org，默认是启用了https，但之前站点是不使用https协议的，页面中的阿里云OSS图片都是http的URL（之前也没申请证书），不能正常显示。现在已经是6202年，估计没有启用https的站点是少数，如果因为这个原因，OSS的使用将极为受限。为解决这个问题，又开始折腾。</p>
+<h1 id="一、原因分析"><a href="#一、原因分析" class="headerlink" title="一、原因分析"></a>一、原因分析</h1><p>这个问根本原因是<strong>混合内容</strong>（Mixed Content）：主站已全站启用 HTTPS，但页面里仍有通过 <code>http://</code> 加载的图片。出于安全考虑，现代浏览器会直接拦截这类“不安全”的 HTTP 请求。</p>
+<h1 id="二、解决方案（OSS本身支持HTTPS）"><a href="#二、解决方案（OSS本身支持HTTPS）" class="headerlink" title="二、解决方案（OSS本身支持HTTPS）"></a>二、解决方案（OSS本身支持HTTPS）</h1><h2 id="🚀-方案一：利用-Cloudflare-的-“自动-HTTPS-重写”（Automatic-HTTPS-Rewrites）"><a href="#🚀-方案一：利用-Cloudflare-的-“自动-HTTPS-重写”（Automatic-HTTPS-Rewrites）" class="headerlink" title="🚀 方案一：利用 Cloudflare 的 “自动 HTTPS 重写”（Automatic HTTPS Rewrites）"></a>🚀 方案一：利用 Cloudflare 的 “自动 HTTPS 重写”（Automatic HTTPS Rewrites）</h2><p>这是最省事的一键式救急方案，特别适合图片数量庞大、不便逐一修改的场景。<br>Cloudflare 会在响应到达浏览器前，自动扫描 HTML 内容，尝试将所有 <code>http://</code> 的图片链接替换为 <code>https://</code>。</p>
+<p><strong>操作方法：</strong></p>
+<ol>
+<li>登录你的 Cloudflare 仪表板。</li>
+<li>选择对应的域名，进入 <strong>SSL&#x2F;TLS</strong> → <strong>边缘证书</strong>（Edge Certificates）。</li>
+<li>找到 <strong>自动 HTTPS 重写</strong>（Automatic HTTPS Rewrites）选项，将开关设为 <strong>启用</strong>（On）。</li>
+</ol>
+<blockquote>
+<p><strong>重要提醒</strong>：此方案有效的前提是，阿里云 OSS 上的图片资源本身必须支持 HTTPS 访问。否则，链接即便被“升级”了，图片也无法加载。</p>
+</blockquote>
+<h2 id="🚀-方案二：从源头修复——修改页面中的图片链接"><a href="#🚀-方案二：从源头修复——修改页面中的图片链接" class="headerlink" title="🚀 方案二：从源头修复——修改页面中的图片链接"></a>🚀 方案二：从源头修复——修改页面中的图片链接</h2><p>这是最彻底的根治方法。直接修改网页的 HTML 或 Markdown 源文件，将所有阿里云 OSS 图片的引用链接从 <code>http://</code> 改成 <code>https://</code>。</p>
+<ul>
+<li><strong>灵活做法</strong>：如果暂时不能完全确定 HTTPS 是否可用，可使用 <strong>“协议相对路径”</strong>，将链接写成 <code>//your-bucket.oss-cn-hangzhou.aliyuncs.com/image.jpg</code>。这样，浏览器会自动跟随当前页面协议（HTTPS）来加载图片，兼容性更好。</li>
+</ul>
+<blockquote>
+<p>如果图片链接是动态生成的，请检查后台代码，确保其生成的是 HTTPS 链接。</p>
+</blockquote>
+<h2 id="🚀-方案三：使用浏览器端一键升级指令（upgrade-insecure-requests）"><a href="#🚀-方案三：使用浏览器端一键升级指令（upgrade-insecure-requests）" class="headerlink" title="🚀 方案三：使用浏览器端一键升级指令（upgrade-insecure-requests）"></a>🚀 方案三：使用浏览器端一键升级指令（upgrade-insecure-requests）</h2><p>如果你无法修改页面里的每一条图片链接，但希望从根源上解决，可以使用此方案。它通过一个指令，强制浏览器将页面中所有 HTTP 请求自动升级为 HTTPS。</p>
+<p><strong>操作方法：</strong><br>在你的 Cloudflare 托管站点的 HTML 页面的 <code>&lt;head&gt;</code> 标签内，添加以下代码即可：</p>
+<figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">meta</span> <span class="attr">http-equiv</span>=<span class="string">&quot;Content-Security-Policy&quot;</span> <span class="attr">content</span>=<span class="string">&quot;upgrade-insecure-requests&quot;</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p><strong>重要提醒</strong>：这个指令要求阿里云 OSS 图片资源必须支持 HTTPS 访问。</p>
+</blockquote>
+<h1 id="三、为阿里云-OSS-图片服务配置-HTTPS"><a href="#三、为阿里云-OSS-图片服务配置-HTTPS" class="headerlink" title="三、为阿里云 OSS 图片服务配置 HTTPS"></a>三、为阿里云 OSS 图片服务配置 HTTPS</h1><p>阿里云 OSS对官方域名和自定义域名的处理方式是不一样的，这两种情况的关键区别如下：</p>
+<table>
+<thead>
+<tr>
+<th align="left">域名类型</th>
+<th align="left">是否支持 HTTPS</th>
+<th align="left">需要额外配置吗？</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>OSS 默认域名</strong><br>(如 <code>example-bucket.oss-cn-hangzhou.aliyuncs.com</code>)</td>
+<td align="left"><strong>是</strong>，原生支持</td>
+<td align="left"><strong>不需要</strong><br>由阿里云统一管理证书，开箱即用。</td>
+</tr>
+<tr>
+<td align="left"><strong>自定义域名</strong><br>(如 <code>img.yourdomain.com</code>)</td>
+<td align="left"><strong>需要自行配置</strong></td>
+<td align="left"><strong>需要</strong><br>你必须为该域名绑定并托管有效的 SSL 证书。</td>
+</tr>
+</tbody></table>
+<h2 id="方式一：直接使用-OSS-提供的原生-HTTPS-域名"><a href="#方式一：直接使用-OSS-提供的原生-HTTPS-域名" class="headerlink" title="方式一：直接使用 OSS 提供的原生 HTTPS 域名"></a>方式一：直接使用 OSS 提供的原生 HTTPS 域名</h2><p>OSS 为每个 Bucket 提供了官方域名，该域名已由阿里云统一配置 SSL 证书，原生支持 HTTPS。</p>
+<ul>
+<li><strong>域名格式</strong>：<code>&lt;bucket-name&gt;.oss-&lt;region-id&gt;.aliyuncs.com</code></li>
+<li><strong>示例</strong>：<code>https://yourname.oss-cn-hongkong.aliyuncs.com/my-image.jpg</code></li>
+<li><strong>优点</strong>：最简单，无需额外配置。</li>
+<li><strong>缺点</strong>：URL 较长，且域名中包含阿里云标识，<strong>浏览器一般会直接下载文件，而非在线预览</strong>。。</li>
+</ul>
+<h2 id="方式二：绑定自定义域名并配置-SSL-证书（推荐）"><a href="#方式二：绑定自定义域名并配置-SSL-证书（推荐）" class="headerlink" title="方式二：绑定自定义域名并配置 SSL 证书（推荐）"></a>方式二：绑定自定义域名并配置 SSL 证书（推荐）</h2><p>这是最专业、最优雅的解决方案。通过为图片服务绑定你自己的域名（如 <code>img.yourdomain.com</code>），可以为网站用户提供一致和美观的访问体验。步骤如下：</p>
+<ol>
+<li><strong>绑定自定义域名</strong>：在阿里云 OSS 控制台，进入你的 Bucket，在“传输管理” → “域名管理”中绑定你的自定义域名（例如 <code>img.yourdomain.com</code>）。</li>
+<li><strong>配置 SSL 证书</strong>：<ul>
+<li><strong>情况A</strong>：<strong>未使用 CDN</strong>。在 OSS 控制台的“域名管理”列表中，找到绑定的自定义域名，点击“证书托管”。</li>
+<li><strong>情况B</strong>：<strong>已使用 CDN</strong>。证书需要在 CDN 控制台配置。在 CDN 域名管理中找到你的加速域名，进入“HTTPS 配置”进行设置。</li>
+</ul>
+</li>
+<li><strong>添加 CNAME 解析</strong>：前往你的 DNS 服务商（如 Cloudflare），为你的自定义域名（如 <code>img.yourdomain.com</code>）添加一条 CNAME 记录，记录值指向你的 OSS Bucket 官方域名（<code>&lt;bucket-name&gt;.oss-&lt;region-id&gt;.aliyuncs.com</code>）。</li>
+</ol>
+<h1 id="四、-其他可选方案"><a href="#四、-其他可选方案" class="headerlink" title="四、 其他可选方案"></a>四、 其他可选方案</h1><ol>
+<li><strong>使用 Cloudflare Workers 代理 OSS 图片</strong>：编写一个 Worker 脚本，将特定路径的图片请求代理到你的 OSS，并确保返回的内容通过 HTTPS 传输。</li>
+<li><strong>使用阿里云 CDN + HTTPS</strong>：为 OSS 绑定自定义域名并开启 CDN 加速，然后在 CDN 控制台为该域名配置 SSL 证书，所有通过 CDN 域名访问的图片都将支持 HTTPS。</li>
+<li><strong>调整 OSS 防盗链设置</strong>：如果配置了防盗链，确保你的 HTTPS 网站域名已加入白名单，否则图片请求会被拒绝。</li>
+</ol>
+<p><strong>总结建议</strong>：优先尝试 <strong>方案一</strong> 快速恢复显示。若想长远、稳定地解决问题，强烈建议采用 <strong>方案二</strong> 与 <strong>永久性解决方案</strong> 的组合，即从源头上将图片链接更新为自定义域名的 HTTPS 链接，这是最规范、最安全的做法。</p>
+<h1 id="五、其他应用情形"><a href="#五、其他应用情形" class="headerlink" title="五、其他应用情形"></a>五、其他应用情形</h1><table>
+<thead>
+<tr>
+<th align="left">场景</th>
+<th align="left">结果</th>
+<th align="left">原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">HTTPS 页面 加载 HTTP 图片</td>
+<td align="left">❌ 被浏览器阻止</td>
+<td align="left">混合内容安全策略（不安全）</td>
+</tr>
+<tr>
+<td align="left">HTTP 页面 加载 HTTPS 图片</td>
+<td align="left">✅ 正常显示</td>
+<td align="left">从低安全环境向高安全环境请求，安全</td>
+</tr>
+</tbody></table>
+<p>所以：在只启用 HTTP 的站点页面中，嵌入 HTTPS 的图片（例如阿里云 OSS 上的 <code>https://</code> 图片）<strong>通常可以正常显示</strong>。</p>
+<h3 id="原因：混合内容的安全策略是单向的"><a href="#原因：混合内容的安全策略是单向的" class="headerlink" title="原因：混合内容的安全策略是单向的"></a>原因：混合内容的安全策略是单向的</h3><p>浏览器的“混合内容”（Mixed Content）策略主要是为了保护 <strong>HTTPS 页面</strong>的安全。它禁止 HTTPS 页面加载 HTTP 子资源，因为这会让加密页面混入不安全的内容，存在中间人攻击风险。</p>
+<p>反过来，<strong>HTTP 页面加载 HTTPS 资源是安全的</strong>（相当于从不安全的页面主动连接安全的资源），浏览器不会阻止这种请求。因此，图片能正常加载并显示。</p>
+<h3 id="需要注意的几点"><a href="#需要注意的几点" class="headerlink" title="需要注意的几点"></a>需要注意的几点</h3><ol>
+<li><p><strong>图片类型属于“被动混合内容”</strong><br>图片、视频、音频等被动资源，在 HTTP 页面中加载 HTTPS 版本时，浏览器不会有任何警告或阻止行为。</p>
+</li>
+<li><p><strong>如果页面同时包含其他主动资源（脚本、CSS 等）</strong><br>如果 HTTP 页面中通过 <code>&lt;script src=&quot;https://...&quot;&gt;</code> 加载 HTTPS 的 JS 文件，也是允许的。但反过来（HTTPS 页面加载 HTTP JS）则会被阻止。</p>
+</li>
+<li><p><strong>极少数旧版浏览器的行为</strong><br>理论上所有现代浏览器（Chrome、Firefox、Safari、Edge）都允许 HTTP 页面加载 HTTPS 图片。无需担心兼容性问题。</p>
+</li>
+</ol>
+<h3 id="建议"><a href="#建议" class="headerlink" title="建议"></a>建议</h3><p>虽然技术上可行，但为了网站整体安全性和未来趋势（浏览器逐步强制 HTTPS），建议：</p>
+<ul>
+<li>如果你有能力，将主站也升级到 HTTPS（Cloudflare 提供免费 SSL）。</li>
+<li>图片统一使用 HTTPS 或协议相对路径（<code>//your-oss-url.com/image.jpg</code>），这样无论主站是 HTTP 还是 HTTPS 都能自适应。</li>
+</ul>
+<hr>
+<p>日期：2026-04-08</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/gridea-cname.html" rel="prev" title="Gridea配置坑之域名">
+                  <i class="fa fa-angle-left"></i> Gridea配置坑之域名
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/uni-huixin.html" rel="next" title="四川联通8元保号套餐权益降级">
+                  四川联通8元保号套餐权益降级 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">木鱼精灵</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

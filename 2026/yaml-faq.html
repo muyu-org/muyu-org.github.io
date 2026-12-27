@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"example.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="刚接触YAML的时，为了美观、直观，YAML的属性名使用了中文，后期发现需要程序化处理文档、dataview时，颇有不便。所以：  在代码层面，要坚持只使用英文作为属性名，且遵循事实标准； 在笔记正文中，通过 YAML Frontmatter 的“别名”功能，让表头显示为中文。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="YAML Frontmatter使用详解">
+<meta property="og:url" content="http://example.com/2026/yaml-faq.html">
+<meta property="og:site_name" content="木鱼琐语">
+<meta property="og:description" content="刚接触YAML的时，为了美观、直观，YAML的属性名使用了中文，后期发现需要程序化处理文档、dataview时，颇有不便。所以：  在代码层面，要坚持只使用英文作为属性名，且遵循事实标准； 在笔记正文中，通过 YAML Frontmatter 的“别名”功能，让表头显示为中文。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-04-14T14:35:42.000Z">
+<meta property="article:modified_time" content="2026-04-14T14:35:42.000Z">
+<meta property="article:author" content="木鱼精灵">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="http://example.com/2026/yaml-faq">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://example.com/2026/yaml-faq.html","path":"/2026/yaml-faq.html","title":"YAML Frontmatter使用详解"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>YAML Frontmatter使用详解 | 木鱼琐语</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">木鱼琐语</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">木鱼精灵的Blog</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+  </div>
+</div>
+
+
+
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#YAML-Frontmatter%E4%BD%BF%E7%94%A8%E8%AF%A6%E8%A7%A3"><span class="nav-number">1.</span> <span class="nav-text">YAML Frontmatter使用详解</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%93%9D-%E4%B8%80%E3%80%81%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%E4%B8%8E%E7%BB%93%E6%9E%84"><span class="nav-number">1.1.</span> <span class="nav-text">📝 一、基本语法与结构</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-1-%E5%9F%BA%E6%9C%AC%E6%A0%BC%E5%BC%8F"><span class="nav-number">1.1.1.</span> <span class="nav-text">1.1 基本格式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-2-%E5%A4%9A%E5%80%BC%E8%A1%A8%E7%A4%BA"><span class="nav-number">1.1.2.</span> <span class="nav-text">1.2 多值表示</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-3-JSON-%E6%9B%BF%E4%BB%A3%E6%A0%BC%E5%BC%8F"><span class="nav-number">1.1.3.</span> <span class="nav-text">1.3 JSON 替代格式</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%8E%AF-%E4%BA%8C%E3%80%81Obsidian-%E5%8E%9F%E7%94%9F%E6%94%AF%E6%8C%81%E7%9A%84%E5%B1%9E%E6%80%A7"><span class="nav-number">1.2.</span> <span class="nav-text">🎯 二、Obsidian 原生支持的属性</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A4%BA%E4%BE%8B%EF%BC%9A"><span class="nav-number">1.2.1.</span> <span class="nav-text">示例：</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%94%A2-%E4%B8%89%E3%80%81%E5%B1%9E%E6%80%A7%E7%B1%BB%E5%9E%8B%E7%B3%BB%E7%BB%9F"><span class="nav-number">1.3.</span> <span class="nav-text">🔢 三、属性类型系统</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%9B%A0%EF%B8%8F-%E5%9B%9B%E3%80%81Obsidian-Publish-%E4%B8%93%E7%94%A8%E5%B1%9E%E6%80%A7"><span class="nav-number">1.4.</span> <span class="nav-text">🛠️ 四、Obsidian Publish 专用属性</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%94%8C-%E4%BA%94%E3%80%81%E4%B8%8E%E5%85%B6%E4%BB%96%E6%8F%92%E4%BB%B6%E7%9A%84%E8%81%94%E5%8A%A8"><span class="nav-number">1.5.</span> <span class="nav-text">🔌 五、与其他插件的联动</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#5-1-Dataview"><span class="nav-number">1.5.1.</span> <span class="nav-text">5.1 Dataview</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-2-Templater"><span class="nav-number">1.5.2.</span> <span class="nav-text">5.2 Templater</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-3-Linter"><span class="nav-number">1.5.3.</span> <span class="nav-text">5.3 Linter</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%93%8B-%E5%85%AD%E3%80%81%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5"><span class="nav-number">1.6.</span> <span class="nav-text">📋 六、最佳实践</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#6-1-%E5%91%BD%E5%90%8D%E8%A7%84%E8%8C%83"><span class="nav-number">1.6.1.</span> <span class="nav-text">6.1 命名规范</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-2-%E6%A0%87%E7%AD%BE%E6%A0%BC%E5%BC%8F"><span class="nav-number">1.6.2.</span> <span class="nav-text">6.2 标签格式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-3-%E6%97%A5%E6%9C%9F%E6%A0%BC%E5%BC%8F"><span class="nav-number">1.6.3.</span> <span class="nav-text">6.3 日期格式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-4-%E5%86%85%E9%83%A8%E9%93%BE%E6%8E%A5%E6%A0%BC%E5%BC%8F"><span class="nav-number">1.6.4.</span> <span class="nav-text">6.4 内部链接格式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-5-%E7%89%B9%E6%AE%8A%E5%AD%97%E7%AC%A6%E5%A4%84%E7%90%86"><span class="nav-number">1.6.5.</span> <span class="nav-text">6.5 特殊字符处理</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E2%9A%A0%EF%B8%8F-%E4%B8%83%E3%80%81%E5%B8%B8%E8%A7%81%E9%99%B7%E9%98%B1%E4%B8%8E%E9%99%90%E5%88%B6"><span class="nav-number">1.7.</span> <span class="nav-text">⚠️ 七、常见陷阱与限制</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#7-1-%E5%B5%8C%E5%A5%97%E5%B1%9E%E6%80%A7%E9%99%90%E5%88%B6"><span class="nav-number">1.7.1.</span> <span class="nav-text">7.1 嵌套属性限制</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-2-%E5%B1%9E%E6%80%A7%E7%B1%BB%E5%9E%8B%E9%94%81%E5%AE%9A"><span class="nav-number">1.7.2.</span> <span class="nav-text">7.2 属性类型锁定</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-3-%E4%BD%8D%E7%BD%AE%E8%A6%81%E6%B1%82"><span class="nav-number">1.7.3.</span> <span class="nav-text">7.3 位置要求</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%92%A1-%E5%85%AB%E3%80%81%E6%80%BB%E7%BB%93"><span class="nav-number">1.8.</span> <span class="nav-text">💡 八、总结</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E5%8F%8A%E5%A4%84%E7%90%86%E6%96%B9%E6%A1%88"><span class="nav-number">2.</span> <span class="nav-text">常见问题及处理方案</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%92%A1-%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88%EF%BC%9A%E7%BB%9F%E4%B8%80%E5%AD%97%E6%AE%B5%E5%90%8D-%E5%88%AB%E5%90%8D%E6%98%A0%E5%B0%84"><span class="nav-number">2.1.</span> <span class="nav-text">💡 解决方案：统一字段名 + 别名映射</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E2%9A%A0%EF%B8%8F-%E9%81%BF%E5%9D%91%E6%8C%87%E5%8D%97%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E7%94%A8%E4%B8%AD%E6%96%87%E5%AD%97%E6%AE%B5%EF%BC%9F"><span class="nav-number">2.2.</span> <span class="nav-text">⚠️ 避坑指南：为什么不用中文字段？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%F0%9F%93%9D-%E5%AE%9E%E9%99%85%E6%93%8D%E4%BD%9C%E6%B5%81%E7%A8%8B"><span class="nav-number">2.3.</span> <span class="nav-text">📝 实际操作流程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#YAML-Front-Matter-%E4%BA%8B%E5%AE%9E%E6%A0%87%E5%87%86"><span class="nav-number">2.4.</span> <span class="nav-text">YAML Front Matter 事实标准</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#aliases-%E5%92%8C-categories-%E8%BE%A8%E6%9E%90"><span class="nav-number">2.5.</span> <span class="nav-text">aliases 和 categories 辨析</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%F0%9F%A7%90-%E6%B7%B1%E5%85%A5%E8%A7%A3%E8%AF%BB%EF%BC%9A%E5%AE%83%E4%BB%AC%E5%90%84%E8%87%AA%E7%9A%84%E7%8B%AC%E7%89%B9%E4%BC%98%E5%8A%BF"><span class="nav-number">2.5.1.</span> <span class="nav-text">🧐 深入解读：它们各自的独特优势</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%88%AB%E5%90%8D%E7%9A%84%E6%A0%B8%E5%BF%83%E4%BB%B7%E5%80%BC%EF%BC%9A%E6%B6%88%E9%99%A4%E6%AD%A7%E4%B9%89%EF%BC%8C%E7%AE%80%E5%8C%96%E5%BC%95%E7%94%A8"><span class="nav-number">2.5.1.1.</span> <span class="nav-text">别名的核心价值：消除歧义，简化引用</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%B1%BB%E7%9B%AE%E7%9A%84%E6%A0%B8%E5%BF%83%E4%BB%B7%E5%80%BC%EF%BC%9A%E6%9E%84%E5%BB%BA%E4%BD%93%E7%B3%BB%EF%BC%8C%E8%A1%A8%E8%BE%BE%E5%85%B3%E7%B3%BB"><span class="nav-number">2.5.1.2.</span> <span class="nav-text">类目的核心价值：构建体系，表达关系</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%F0%9F%A4%94-%E9%82%A3%E4%B9%88%EF%BC%8C%E6%88%91%E8%AF%A5%E7%94%A8%E5%93%AA%E4%B8%AA%EF%BC%9F"><span class="nav-number">2.5.2.</span> <span class="nav-text">🤔 那么，我该用哪个？</span></a></li></ol></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">木鱼精灵</p>
+  <div class="site-description" itemprop="description">用自然码的系统管理员</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">85</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://example.com/2026/yaml-faq.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="木鱼精灵">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="木鱼琐语">
+      <meta itemprop="description" content="用自然码的系统管理员">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="YAML Frontmatter使用详解 | 木鱼琐语">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          YAML Frontmatter使用详解
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-04-14 22:35:42" itemprop="dateCreated datePublished" datetime="2026-04-14T22:35:42+08:00">2026-04-14</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/it/" itemprop="url" rel="index"><span itemprop="name">it</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>刚接触YAML的时，为了美观、直观，YAML的属性名使用了中文，后期发现需要程序化处理文档、dataview时，颇有不便。所以：</p>
+<ul>
+<li>在代码层面，要坚持只使用英文作为属性名，且遵循事实标准；</li>
+<li>在笔记正文中，通过 YAML Frontmatter 的“别名”功能，让表头显示为中文。</li>
+</ul>
+<span id="more"></span>
+
+<h1 id="YAML-Frontmatter使用详解"><a href="#YAML-Frontmatter使用详解" class="headerlink" title="YAML Frontmatter使用详解"></a>YAML Frontmatter使用详解</h1><p>YAML Frontmatter 是 Obsidian 中管理笔记元数据的核心功能，它位于 Markdown 文件顶部，使用 <code>---</code> 包裹，以键值对形式存储信息，为笔记的组织、检索和自动化提供了结构化基础。</p>
+<hr>
+<h2 id="📝-一、基本语法与结构"><a href="#📝-一、基本语法与结构" class="headerlink" title="📝 一、基本语法与结构"></a>📝 一、基本语法与结构</h2><h3 id="1-1-基本格式"><a href="#1-1-基本格式" class="headerlink" title="1.1 基本格式"></a>1.1 基本格式</h3><p>Frontmatter <strong>必须</strong>位于文件的最开头，格式如下：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">---</span></span><br><span class="line"><span class="attr">key1:</span> <span class="string">value1</span></span><br><span class="line"><span class="attr">key2:</span> <span class="string">value2</span></span><br><span class="line"><span class="attr">tags:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">tag1</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">tag2</span></span><br><span class="line"><span class="meta">---</span></span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="comment"># 正文标题</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>关键规则</strong>：</p>
+<ul>
+<li>以 <code>---</code> 开始，以 <code>---</code> 结束</li>
+<li>结束的 <code>---</code> 后<strong>必须跟一个空行</strong>，再开始正文</li>
+<li>键名与值之间用英文冒号和空格分隔：<code>key: value</code></li>
+<li>属性名在同一个文件内必须唯一</li>
+</ul>
+<h3 id="1-2-多值表示"><a href="#1-2-多值表示" class="headerlink" title="1.2 多值表示"></a>1.2 多值表示</h3><p>一个键对应多个值时，有两种写法：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 行内数组写法</span></span><br><span class="line"><span class="attr">tags:</span> [<span class="string">pkm</span>, <span class="string">obsidian</span>, <span class="string">yaml</span>]</span><br><span class="line"></span><br><span class="line"><span class="comment"># 列表写法（推荐，更清晰）</span></span><br><span class="line"><span class="attr">tags:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">pkm</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">obsidian</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">yaml</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="1-3-JSON-替代格式"><a href="#1-3-JSON-替代格式" class="headerlink" title="1.3 JSON 替代格式"></a>1.3 JSON 替代格式</h3><p>Obsidian 也支持 JSON 格式的 Frontmatter（保存后会自动转为 YAML）：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">---&#123;</span></span><br><span class="line">  <span class="attr">&quot;tags&quot;:</span> [<span class="string">&quot;journal&quot;</span>, <span class="string">&quot;daily&quot;</span>]<span class="string">,</span></span><br><span class="line">  <span class="attr">&quot;publish&quot;:</span> <span class="literal">false</span></span><br><span class="line"><span class="string">&#125;---</span></span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="🎯-二、Obsidian-原生支持的属性"><a href="#🎯-二、Obsidian-原生支持的属性" class="headerlink" title="🎯 二、Obsidian 原生支持的属性"></a>🎯 二、Obsidian 原生支持的属性</h2><p>Obsidian 原生识别三个特殊属性：</p>
+<table>
+<thead>
+<tr>
+<th align="left">属性名</th>
+<th align="left">类型</th>
+<th align="left">作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong><code>tags</code></strong></td>
+<td align="left">标签列表</td>
+<td align="left">为笔记添加标签，与行内 <code>#tag</code> 功能等价</td>
+</tr>
+<tr>
+<td align="left"><strong><code>aliases</code></strong></td>
+<td align="left">文本列表</td>
+<td align="left">为笔记设置别名，用于链接建议和搜索</td>
+</tr>
+<tr>
+<td align="left"><strong><code>cssclasses</code></strong></td>
+<td align="left">文本列表</td>
+<td align="left">为笔记应用自定义 CSS 类（需配合 CSS 片段）</td>
+</tr>
+</tbody></table>
+<h3 id="示例："><a href="#示例：" class="headerlink" title="示例："></a>示例：</h3><figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">---</span></span><br><span class="line"><span class="attr">tags:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">projects/active</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">review/weekly</span></span><br><span class="line"><span class="attr">aliases:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">替代标题</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">简写名称</span></span><br><span class="line"><span class="attr">cssclasses:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">wide-page</span></span><br><span class="line">  <span class="bullet">-</span> <span class="literal">no</span><span class="string">-title</span></span><br><span class="line"><span class="meta">---</span></span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>⚠️ <strong>注意</strong>：旧版使用的 <code>tag</code>、<code>alias</code>、<code>cssclass</code>（单数形式）已在 Obsidian 1.4+ 中弃用，建议改用复数形式。</p>
+</blockquote>
+<hr>
+<h2 id="🔢-三、属性类型系统"><a href="#🔢-三、属性类型系统" class="headerlink" title="🔢 三、属性类型系统"></a>🔢 三、属性类型系统</h2><p>Obsidian 支持 6 种属性类型，且一旦某个属性名在全库中被赋予了类型，该名称在所有文件中都会使用同一类型：</p>
+<table>
+<thead>
+<tr>
+<th align="left">类型</th>
+<th align="left">说明</th>
+<th align="left">示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>文本</strong></td>
+<td align="left">单行字符串，URL 和内部链接需加引号</td>
+<td align="left"><code>title: My Note</code></td>
+</tr>
+<tr>
+<td align="left"><strong>列表</strong></td>
+<td align="left">多个值，每行以 <code>-</code> 开头</td>
+<td align="left"><code>cast: - A - B</code></td>
+</tr>
+<tr>
+<td align="left"><strong>数字</strong></td>
+<td align="left">整数或小数</td>
+<td align="left"><code>year: 1977</code></td>
+</tr>
+<tr>
+<td align="left"><strong>复选框</strong></td>
+<td align="left"><code>true</code>&#x2F;<code>false</code>，在 Live Preview 中显示为可交互复选框</td>
+<td align="left"><code>favorite: true</code></td>
+</tr>
+<tr>
+<td align="left"><strong>日期</strong></td>
+<td align="left">ISO 格式 YYYY-MM-DD，会显示日期选择器</td>
+<td align="left"><code>date: 2024-01-20</code></td>
+</tr>
+<tr>
+<td align="left"><strong>日期与时间</strong></td>
+<td align="left">ISO 格式含时间</td>
+<td align="left"><code>time: 2024-01-20T10:30:00</code></td>
+</tr>
+<tr>
+<td align="left"><strong>标签</strong></td>
+<td align="left">仅用于 <code>tags</code> 属性的特殊类型</td>
+<td align="left">见上文 tags 示例</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="🛠️-四、Obsidian-Publish-专用属性"><a href="#🛠️-四、Obsidian-Publish-专用属性" class="headerlink" title="🛠️ 四、Obsidian Publish 专用属性"></a>🛠️ 四、Obsidian Publish 专用属性</h2><p>如果你使用 Obsidian Publish，以下属性控制发布行为：</p>
+<table>
+<thead>
+<tr>
+<th align="left">属性名</th>
+<th align="left">类型</th>
+<th align="left">作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>publish</code></td>
+<td align="left">复选框</td>
+<td align="left"><code>true</code> 发布，<code>false</code> 不发布</td>
+</tr>
+<tr>
+<td align="left"><code>permalink</code></td>
+<td align="left">文本</td>
+<td align="left">自定义发布页面的 URL 路径</td>
+</tr>
+<tr>
+<td align="left"><code>description</code></td>
+<td align="left">文本</td>
+<td align="left">SEO 元描述和社交媒体预览</td>
+</tr>
+<tr>
+<td align="left"><code>image</code> &#x2F; <code>cover</code></td>
+<td align="left">文本</td>
+<td align="left">社交媒体预览图片路径</td>
+</tr>
+</tbody></table>
+<p><strong>示例</strong>：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">---</span></span><br><span class="line"><span class="attr">publish:</span> <span class="literal">true</span></span><br><span class="line"><span class="attr">permalink:</span> <span class="string">my-custom-url</span></span><br><span class="line"><span class="attr">description:</span> <span class="string">这篇文章介绍了</span> <span class="string">Obsidian</span> <span class="string">的</span> <span class="string">YAML</span> <span class="string">Frontmatter</span> <span class="string">用法</span></span><br><span class="line"><span class="attr">image:</span> <span class="string">&quot;Attachments/cover.png&quot;</span></span><br><span class="line"><span class="meta">---</span></span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="🔌-五、与其他插件的联动"><a href="#🔌-五、与其他插件的联动" class="headerlink" title="🔌 五、与其他插件的联动"></a>🔌 五、与其他插件的联动</h2><h3 id="5-1-Dataview"><a href="#5-1-Dataview" class="headerlink" title="5.1 Dataview"></a>5.1 Dataview</h3><p>Dataview 是使用 Frontmatter 最强大的插件，可以将元数据查询并展示为表格：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">TABLE date, author, status</span><br><span class="line">FROM &quot;Projects&quot;</span><br><span class="line">WHERE status = &quot;active&quot;</span><br><span class="line">SORT date DESC</span><br></pre></td></tr></table></figure>
+
+<h3 id="5-2-Templater"><a href="#5-2-Templater" class="headerlink" title="5.2 Templater"></a>5.2 Templater</h3><p>在模板中自动填充元数据：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">---</span></span><br><span class="line"><span class="attr">title:</span> &lt;%<span class="language-ruby"> tp.file.title </span>%&gt;</span><br><span class="line"><span class="attr">date:</span> &lt;%<span class="language-ruby"> tp.date.now(<span class="string">&quot;YYYY-MM-DD&quot;</span>) </span>%&gt;</span><br><span class="line"><span class="attr">tags:</span> []</span><br><span class="line"><span class="attr">author:</span> </span><br><span class="line"><span class="meta">---</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="5-3-Linter"><a href="#5-3-Linter" class="headerlink" title="5.3 Linter"></a>5.3 Linter</h3><p>Linter 可以自动格式化、排序、补充 Frontmatter 字段，例如自动添加 <code>created</code> 和 <code>updated</code> 时间戳。</p>
+<hr>
+<h2 id="📋-六、最佳实践"><a href="#📋-六、最佳实践" class="headerlink" title="📋 六、最佳实践"></a>📋 六、最佳实践</h2><h3 id="6-1-命名规范"><a href="#6-1-命名规范" class="headerlink" title="6.1 命名规范"></a>6.1 命名规范</h3><ul>
+<li>使用<strong>小写字母</strong>，单词间用下划线 <code>_</code> 或直接连写</li>
+<li>全库保持属性名一致：<code>created</code> 比 <code>date</code> 更明确；不要混用 <code>created</code> 和 <code>create_date</code></li>
+<li>不要使用重复或含义重叠的属性</li>
+</ul>
+<h3 id="6-2-标签格式"><a href="#6-2-标签格式" class="headerlink" title="6.2 标签格式"></a>6.2 标签格式</h3><ul>
+<li>⚠️ <strong>不要在 YAML 标签前加 <code>#</code></strong>：<code>tags: - pkm</code> ✅，<code>tags: - #pkm</code> ❌</li>
+<li>使用列表格式：<code>- tag1</code> 优于 <code>[tag1, tag2]</code></li>
+</ul>
+<h3 id="6-3-日期格式"><a href="#6-3-日期格式" class="headerlink" title="6.3 日期格式"></a>6.3 日期格式</h3><ul>
+<li>统一使用 ISO 格式 <code>YYYY-MM-DD</code></li>
+<li>需要时间时使用 <code>YYYY-MM-DDThh:mm:ss</code></li>
+</ul>
+<h3 id="6-4-内部链接格式"><a href="#6-4-内部链接格式" class="headerlink" title="6.4 内部链接格式"></a>6.4 内部链接格式</h3><ul>
+<li><p>含有内部链接 <code>[[Link]]</code> 的值<strong>必须加引号</strong>，否则会被解析为 YAML 语法错误</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ✅ 正确</span></span><br><span class="line"><span class="attr">related:</span> <span class="string">&quot;[[Another Note]]&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># ❌ 错误</span></span><br><span class="line"><span class="attr">related:</span> [[<span class="string">Another</span> <span class="string">Note</span>]]</span><br></pre></td></tr></table></figure></li>
+</ul>
+<h3 id="6-5-特殊字符处理"><a href="#6-5-特殊字符处理" class="headerlink" title="6.5 特殊字符处理"></a>6.5 特殊字符处理</h3><p>值若包含 <code>:</code> <code>#</code> <code>&quot;</code> <code>[</code> <code>]</code> <code>{</code> <code>}</code> 等特殊字符，建议用引号包裹：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">title:</span> <span class="string">&quot;AI Era: Thriving Framework&quot;</span>  <span class="comment"># 冒号需引号</span></span><br><span class="line"><span class="attr">quote:</span> <span class="string">&#x27;He said, &quot;Hello.&quot;&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="⚠️-七、常见陷阱与限制"><a href="#⚠️-七、常见陷阱与限制" class="headerlink" title="⚠️ 七、常见陷阱与限制"></a>⚠️ 七、常见陷阱与限制</h2><h3 id="7-1-嵌套属性限制"><a href="#7-1-嵌套属性限制" class="headerlink" title="7.1 嵌套属性限制"></a>7.1 嵌套属性限制</h3><p>Obsidian 的属性视图（Property View）<strong>不支持嵌套对象</strong>的编辑。如果需要使用嵌套结构（如 <code>author.name</code>），必须在源码模式下编辑，且 Dataview 查询也可能需要特殊处理。</p>
+<p>如果确实需要嵌套数据，建议改用列表结构：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 避免</span></span><br><span class="line"><span class="attr">author:</span></span><br><span class="line">  <span class="attr">name:</span> <span class="string">John</span></span><br><span class="line">  <span class="attr">email:</span> <span class="string">john@example.com</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 推荐</span></span><br><span class="line"><span class="attr">author_name:</span> <span class="string">John</span></span><br><span class="line"><span class="attr">author_email:</span> <span class="string">john@example.com</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="7-2-属性类型锁定"><a href="#7-2-属性类型锁定" class="headerlink" title="7.2 属性类型锁定"></a>7.2 属性类型锁定</h3><p>一旦某个属性名（如 <code>status</code>）在某篇笔记中被赋予了类型（如复选框），该名称在所有笔记中都会被锁定为该类型，无法更改。使用 Properties view 插件可以查看和管理全库的属性类型。</p>
+<h3 id="7-3-位置要求"><a href="#7-3-位置要求" class="headerlink" title="7.3 位置要求"></a>7.3 位置要求</h3><p>Frontmatter 必须严格位于文件<strong>最顶部</strong>，任何字符（包括空格、BOM 头）出现在 <code>---</code> 之前都会导致解析失败。</p>
+<hr>
+<h2 id="💡-八、总结"><a href="#💡-八、总结" class="headerlink" title="💡 八、总结"></a>💡 八、总结</h2><p>YAML Frontmatter 是 Obsidian 知识管理的核心基础设施，它让笔记从”纯文本”升级为”结构化数据”。合理使用 Frontmatter，可以：</p>
+<ul>
+<li>🔍 通过 Dataview 实现类数据库查询</li>
+<li>🏷️ 系统化组织标签和别名</li>
+<li>🤖 配合 Linter 实现自动化元数据管理</li>
+<li>📤 控制 Publish 发布行为</li>
+</ul>
+<p>建议从核心属性（<code>tags</code>、<code>date</code>、<code>status</code>）开始，逐步扩展，并利用 Linter 保持格式统一。</p>
+<h1 id="常见问题及处理方案"><a href="#常见问题及处理方案" class="headerlink" title="常见问题及处理方案"></a>常见问题及处理方案</h1><p>在 Dataview 中处理中英文混合的字段名，核心思路是：<strong>在代码中统一使用英文（或拼音）字段名，再通过行内字段的别名功能同步映射中文名</strong>。这样既能保证 Dataview 查询不出错，也能在阅读笔记时保留中文的直观性。</p>
+<h2 id="💡-解决方案：统一字段名-别名映射"><a href="#💡-解决方案：统一字段名-别名映射" class="headerlink" title="💡 解决方案：统一字段名 + 别名映射"></a>💡 解决方案：统一字段名 + 别名映射</h2><p>这个方法的核心是：<strong>在代码层面，坚持只使用英文作为属性名，但在笔记正文中，通过 YAML Frontmatter 的“别名”功能，让你在阅读时能看到中文名称</strong>。</p>
+<p><strong>具体操作步骤：</strong></p>
+<ol>
+<li><strong>定义笔记属性</strong>：在笔记开头的 YAML Frontmatter 中，只定义一个英文（或拼音）字段，比如 <code>status</code>。</li>
+<li><strong>添加字段别名（Alias）</strong>：同样在 YAML 中，使用 <code>aliases</code> 字段为这个属性添加一个中文别名，例如“状态”。</li>
+<li><strong>在 Dataview 中查询</strong>：编写 Dataview 查询时，始终使用其定义的英文名 <code>status</code>。</li>
+</ol>
+<p><strong>代码示例：</strong></p>
+<p><strong>你的 Dataview 查询代码：</strong></p>
+<p>TABLE status AS “状态”<br>FROM “你的笔记文件夹”<br>WHERE status</p>
+<p>通过 <code>AS &quot;状态&quot;</code>，你在最终生成的表格中看到的表头就会是“状态”，而不是“status”。</p>
+<hr>
+<h2 id="⚠️-避坑指南：为什么不用中文字段？"><a href="#⚠️-避坑指南：为什么不用中文字段？" class="headerlink" title="⚠️ 避坑指南：为什么不用中文字段？"></a>⚠️ 避坑指南：为什么不用中文字段？</h2><p>直接在笔记中混用中英文属性名（例如有的用 <code>status</code>，有的用“状态”），会导致 Dataview 处理时出现问题：</p>
+<ul>
+<li><strong>无法自动合并</strong>：Dataview 视 <code>status</code> 和“状态”为两个完全不同的字段，无法在一个表格列中同时显示它们的数据。</li>
+<li><strong>查询语法限制</strong>：使用中文字段名时，查询语法要求十分严格，特殊符号和空格容易引发报错。而英文字段名配合 <code>row[...]</code> 语法会更稳定。</li>
+<li><strong>增加复杂度</strong>：在 <code>WHERE</code>、<code>SORT</code> 等查询语句中，纯英文的字段名写起来更简单，可读性也更高。</li>
+</ul>
+<h2 id="📝-实际操作流程"><a href="#📝-实际操作流程" class="headerlink" title="📝 实际操作流程"></a>📝 实际操作流程</h2><ol>
+<li><strong>统一迁移</strong>：逐步将所有笔记的中文属性名（如“标签”、“时间”）统一为英文（如 <code>tag</code>、<code>date</code>）。</li>
+<li><strong>优化查询</strong>：在你的 Dataview 查询语句中，使用 <code>AS &quot;中文名&quot;</code> 的方式，将英文表头显示为你期望的中文。</li>
+<li><strong>善用别名</strong>：如果必须保留中文阅读习惯，就使用上面提到的 <code>aliases</code> 方式进行映射。这能在不破坏数据规范的前提下，兼顾阅读体验。</li>
+</ol>
+<p>遵循这个“代码用英文，显示用中文”的原则，就能解决字段混用的问题，让 Dataview 准确、统一地管理和展示你的数据。</p>
+<hr>
+<h2 id="YAML-Front-Matter-事实标准"><a href="#YAML-Front-Matter-事实标准" class="headerlink" title="YAML Front Matter 事实标准"></a>YAML Front Matter 事实标准</h2><p>YAML Front Matter 没有官方的强制标准，不同平台和工具的字段会有差异。不过，经过长期发展，一套“事实标准”的元数据键名已经被广泛接受。</p>
+<p>📄 核心信息：文档的“身份证”。title (标题)、description (摘要)、author&#x2F;authors (作者)、date (创建日期)、updated (更新日期)。</p>
+<p>🏷️ 分类标签：内容的“归档夹”。tags (标签列表)、categories (分类层次)。</p>
+<p>🔧 技术控制：决定页面“如何显示”。layout (页面模板)、permalink (永久链接)、draft (草稿状态)、slug (URL友好名称)。</p>
+<p>🔗 扩展与导航：关联其他资源。image&#x2F;thumbnail (封面图)、aliases (别名)、redirect_from (重定向)。</p>
+<p>🌐 多语言与SEO：针对搜索引擎优化。lang (语言)、keywords (关键词)、excerpt (纯文本摘要)。</p>
+<hr>
+<h2 id="aliases-和-categories-辨析"><a href="#aliases-和-categories-辨析" class="headerlink" title="aliases 和 categories 辨析"></a><code>aliases</code> 和 <code>categories</code> 辨析</h2><p><code>aliases</code> 和 <code>categories</code> 在 Obsidian 中扮演着截然不同的角色。简单来说：<strong><code>aliases</code> 是笔记的“替身”，解决的是“同一个东西，不同叫法”的问题；而 <code>categories</code> 是笔记的“归类”，解决的是“这个东西属于哪一类”的问题。</strong></p>
+<p>它们的核心区别如下：</p>
+<table>
+<thead>
+<tr>
+<th align="left">特性</th>
+<th align="left"><strong>aliases (别名)</strong></th>
+<th align="left"><strong>categories (类目)</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>🎯 核心目的</strong></td>
+<td align="left"><strong>链接与引用</strong>：让你能用不同的名字链接到同一篇笔记。</td>
+<td align="left"><strong>组织与分类</strong>：将笔记归类，构建知识体系。</td>
+</tr>
+<tr>
+<td align="left"><strong>🏷️ 本质</strong></td>
+<td align="left">笔记的<strong>替代名称</strong>或<strong>代名词</strong>。</td>
+<td align="left">一种<strong>元数据属性</strong>，用于描述笔记的从属关系。</td>
+</tr>
+<tr>
+<td align="left"><strong>🔗 如何工作</strong></td>
+<td align="left">在 YAML 中列出备选名称，输入 <code>[[别名]]</code> 即可链接到原笔记。</td>
+<td align="left">通常配合 <code>categories: [[类目名]]</code> 使用，指向一个代表该“类目”的独立笔记。</td>
+</tr>
+<tr>
+<td align="left"><strong>🔍 主要用途</strong></td>
+<td align="left"><ul><li>使用缩写 (e.g., <code>AI</code> 指代 <code>人工智能</code>)</li><li>使用昵称 (e.g., <code>老李</code> 指代 <code>李经理</code>)</li><li>使用不同语言的名称</li></ul></td>
+<td align="left"><ul><li>构建知识树的主干 (e.g., <code>[[项目管理]]</code>, <code>[[编程语言]]</code>)</li><li>通过反向链接聚合所有同类笔记</li><li>配合 Dataview 建立知识地图 (MOC)</li></ul></td>
+</tr>
+<tr>
+<td align="left"><strong>📝 YAML 示例</strong></td>
+<td align="left"><code>yaml&lt;br&gt;---&lt;br&gt;aliases:&lt;br&gt;  - AI&lt;br&gt;  - 人工智能&lt;br&gt;---&lt;br&gt;</code></td>
+<td align="left"><code>yaml&lt;br&gt;---&lt;br&gt;categories:&lt;br&gt;  - [[技术]]&lt;br&gt;  - [[Obsidian教程]]&lt;br&gt;---&lt;br&gt;</code></td>
+</tr>
+<tr>
+<td align="left"><strong>🔗 链接方式</strong></td>
+<td align="left">&#96;[[人工智能</td>
+<td align="left">AI]]<code>(输入</code>[[AI]]&#96; 后自动补全)</td>
+</tr>
+<tr>
+<td align="left"><strong>🎨 可视化表现</strong></td>
+<td align="left">在<strong>反向链接面板</strong>的“非关联提及”中，笔记别名会被识别。</td>
+<td align="left">在<strong>知识图谱</strong>中，不同笔记会清晰地指向同一个“类目”中心节点。</td>
+</tr>
+</tbody></table>
+<hr>
+<h3 id="🧐-深入解读：它们各自的独特优势"><a href="#🧐-深入解读：它们各自的独特优势" class="headerlink" title="🧐 深入解读：它们各自的独特优势"></a>🧐 深入解读：它们各自的独特优势</h3><h4 id="别名的核心价值：消除歧义，简化引用"><a href="#别名的核心价值：消除歧义，简化引用" class="headerlink" title="别名的核心价值：消除歧义，简化引用"></a>别名的核心价值：消除歧义，简化引用</h4><p>Aliases 的核心价值在于<strong>降低笔记之间的链接成本</strong>，让你不必在每次引用时都输入完整的笔记标题。</p>
+<ul>
+<li><strong>提升写作流畅度</strong>：假设你有一篇笔记叫《论 Obsidian 中 YAML Frontmatter 的高级应用与最佳实践》，每次要链接它都输入全称非常痛苦。设置一个 <code>aliases: [YAML教程]</code> 后，你只需输入 <code>[[YAML教程]]</code> 即可。这让你能更专注于内容创作，而不是被链接操作打断。</li>
+<li><strong>发现隐性关联</strong>：如果你在另一篇笔记中直接写了“YAML教程”这几个字（而没有创建链接），它也会出现在原笔记的反向链接“非关联提及”列表中。你可以一键将其转换为正式链接，这能帮你发现很多自己都未曾想到的知识关联。</li>
+</ul>
+<h4 id="类目的核心价值：构建体系，表达关系"><a href="#类目的核心价值：构建体系，表达关系" class="headerlink" title="类目的核心价值：构建体系，表达关系"></a>类目的核心价值：构建体系，表达关系</h4><p>Categories 是一种更为结构化的组织方式，它超越了简单的“命名”，强调的是笔记与笔记之间的<strong>语义关系</strong>。</p>
+<ul>
+<li><p><strong>表达精准的关系</strong>：这是 Categories 相对于标签（Tags）最大的优势。你可以明确地定义笔记和类目之间的关系类型。</p>
+<ul>
+<li>你可以用 <code>categories: [[电影]]</code> 表示笔记《肖申克的救赎》是一部电影。</li>
+<li>你可以用 <code>topic: [[电影]]</code> 表示一篇《蒙太奇手法研究》的主题是电影。</li>
+<li>你还可以用 <code>hobby: [[电影]]</code> 表示朋友小张的兴趣是电影。<br>  而在同一篇笔记中，你无法用 <code>#电影</code> 这一个标签来表达上述三种不同的关系。Categories 通过不同的属性名 (<code>categories</code>, <code>topic</code>, <code>hobby</code>) 实现了这种精确性。</li>
+</ul>
+</li>
+<li><p><strong>易于维护和扩展</strong>：当某个类目需要改名或调整时（比如，当“重庆”从“四川”独立出来后），Categories 的优势就体现出来了。使用 <code>categories</code> 时，你只需修改“重庆”这一篇笔记的 <code>province</code> 属性（从 <code>[[四川]]</code> 改为 <code>[[直辖市]]</code>）即可。而如果是用 <code>#四川/重庆</code> 这样的标签，你需要找到所有包含此标签的笔记并逐一修改，维护成本高得多。</p>
+</li>
+</ul>
+<h3 id="🤔-那么，我该用哪个？"><a href="#🤔-那么，我该用哪个？" class="headerlink" title="🤔 那么，我该用哪个？"></a>🤔 那么，我该用哪个？</h3><p>这取决于你的需求。两者并非互斥，反而可以协同工作，构建一个强大而灵活的知识管理系统。</p>
+<p><strong>选择 <code>aliases</code>，当你的目的是：</strong></p>
+<ul>
+<li>让你自己或他人<strong>更方便地链接</strong>到这篇笔记。</li>
+<li>处理那些有<strong>多个名称</strong>的实体（如人物、术语、项目）。</li>
+<li>在写作时<strong>减少输入负担</strong>，保持思维流畅。</li>
+</ul>
+<p><strong>选择 <code>categories</code>，当你的目的是：</strong></p>
+<ul>
+<li>从宏观上<strong>构建和梳理</strong>你的知识库结构。</li>
+<li>需要<strong>精准表达</strong>一篇笔记与其他笔记（尤其是作为“类目”的笔记）的关系。</li>
+<li>建立一个<strong>稳定、易于维护</strong>的层级化知识网络。</li>
+</ul>
+<blockquote>
+<p>一个很好的实践是：用 <strong>Categories</strong> 搭建你知识库的骨架，形成一个个清晰的知识领域（如 <code>[[个人成长]]</code>, <code>[[软件开发]]</code>）；用 <strong>Tags</strong> 来标注笔记的状态、类型等属性（如 <code>#todo</code>, <code>#favorite</code>）；而 <strong>Aliases</strong> 则作为你写作时的“快捷键”，让你能丝滑地在这副骨架上穿针引线。</p>
+</blockquote>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/joplin-templates.html" rel="prev" title="Joplin Templates 插件使用手册">
+                  <i class="fa fa-angle-left"></i> Joplin Templates 插件使用手册
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/wordpress-studio.html" rel="next" title="WordPress Studio——本地的WordPress">
+                  WordPress Studio——本地的WordPress <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">木鱼精灵</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

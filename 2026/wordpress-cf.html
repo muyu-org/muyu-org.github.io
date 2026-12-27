@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"example.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="我称之为：墓地工程。这些个方案只适合阶段性的将动态网站静态化——因为它的生成时间很长，即便是些微变化，也要全站输出。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="动态网站（WordPress）静态化">
+<meta property="og:url" content="http://example.com/2026/wordpress-cf.html">
+<meta property="og:site_name" content="木鱼琐语">
+<meta property="og:description" content="我称之为：墓地工程。这些个方案只适合阶段性的将动态网站静态化——因为它的生成时间很长，即便是些微变化，也要全站输出。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-04-06T03:40:00.000Z">
+<meta property="article:modified_time" content="2026-04-06T03:40:00.000Z">
+<meta property="article:author" content="木鱼精灵">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="http://example.com/2026/wordpress-cf">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://example.com/2026/wordpress-cf.html","path":"/2026/wordpress-cf.html","title":"动态网站（WordPress）静态化"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>动态网站（WordPress）静态化 | 木鱼琐语</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">木鱼琐语</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">木鱼精灵的Blog</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+  </div>
+</div>
+
+
+
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E7%AB%99%E7%82%B9%E9%95%9C%E5%83%8F%E8%BD%AF%E4%BB%B6"><span class="nav-number">1.</span> <span class="nav-text">一、站点镜像软件</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E3%80%81WordPress%E6%8F%92%E4%BB%B6"><span class="nav-number">2.</span> <span class="nav-text">二、WordPress插件</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Tips%EF%BC%9A"><span class="nav-number">2.1.</span> <span class="nav-text">Tips：</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Replacing-URLs%E9%A1%B9%E7%9B%AE"><span class="nav-number">2.1.1.</span> <span class="nav-text">Replacing URLs项目</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BC%96%E8%BE%91%E5%99%A8"><span class="nav-number">2.1.2.</span> <span class="nav-text">编辑器</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Cloudflare-Pages%E9%99%90%E5%88%B6"><span class="nav-number">2.1.3.</span> <span class="nav-text">Cloudflare Pages限制</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%AD%A5%E9%AA%A4%E5%8F%8A%E6%88%90%E6%9E%9C"><span class="nav-number">3.</span> <span class="nav-text">三、步骤及成果</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">木鱼精灵</p>
+  <div class="site-description" itemprop="description">用自然码的系统管理员</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">85</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://example.com/2026/wordpress-cf.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="木鱼精灵">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="木鱼琐语">
+      <meta itemprop="description" content="用自然码的系统管理员">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="动态网站（WordPress）静态化 | 木鱼琐语">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          动态网站（WordPress）静态化
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-04-06 11:40:00" itemprop="dateCreated datePublished" datetime="2026-04-06T11:40:00+08:00">2026-04-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/it/" itemprop="url" rel="index"><span itemprop="name">it</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>我称之为：墓地工程。<br>这些个方案只适合阶段性的将动态网站静态化——因为它的生成时间很长，即便是些微变化，也要全站输出。</p>
+<span id="more"></span>
+<hr>
+<p>需求其实很简单，就是把WordPress架设的Blog静态化，部署在静态站点，<strong>保持其原来的互联网的URL</strong>。<br>核心就是页面标题要和WordPress分配的序号一致，才能保持URL不变。有两种方式：</p>
+<h1 id="一、站点镜像软件"><a href="#一、站点镜像软件" class="headerlink" title="一、站点镜像软件"></a>一、站点镜像软件</h1><p>这个是通用技术，我曾经将某文学站点全站拉了下来。<br>常用的软件包括：</p>
+<ul>
+<li>HTTrack（网站站点克隆工具）</li>
+<li>WebZip</li>
+<li>以及：TeleportUltra、Mihov Picture Downloader、MaxprogWebDumper、IDM等等。</li>
+</ul>
+<p>试了HTTrack和WebZip，HTTrack更加稳定。<br>经测试，下载过程太慢，放弃。</p>
+<h1 id="二、WordPress插件"><a href="#二、WordPress插件" class="headerlink" title="二、WordPress插件"></a>二、WordPress插件</h1><p>本来自己就有站点控制权，直接用插件会更加平滑。比如：<br>Simply Static<br>效果不错，安装后点击“Push”，就开始运行，有窗口展示总共多少文件，已经完成多少文件，速度也不慢。<br>完成后反馈下载链接，下载后，直接部署到静态站就可以访问了。<br>本来打算部署在EdgeOne的，但其免费版只支持1000个文件；然后用CloudFlare，虽也有限制但至少部署上去了。测试差不多，就把主博客域名切换了过去，纯静态。</p>
+<h2 id="Tips："><a href="#Tips：" class="headerlink" title="Tips："></a>Tips：</h2><h3 id="Replacing-URLs项目"><a href="#Replacing-URLs项目" class="headerlink" title="Replacing URLs项目"></a>Replacing URLs项目</h3><ul>
+<li>Absolute URLs（绝对地址）：生成包含完整域名和路径的链接，地址是固定不变的，适用于部署站点到新的线上域名；</li>
+<li>Relative Paths（相对路径）：不包含域名，只记录文件在网站目录中的相对位置，让链接可以灵活适应不同的域名或子目录，适用于将网站部署到任意静态托管服务（如Netlify、Vercel）；</li>
+<li>Offline Usage（离线使用）：将链接转换为指向你电脑本地文件的路径，以便在无网络环境下用浏览器打开浏览，适用于本地浏览。</li>
+</ul>
+<h3 id="编辑器"><a href="#编辑器" class="headerlink" title="编辑器"></a>编辑器</h3><p>其实这个问题和静态站点没啥关系，动态站点时，如果启用了Markup Markdown插件，WordPress支持markdown语法，副作用就是早期的编辑器的文档的“回车键”就被吃了，造成发布的页面比较难看。所以，还是使用WordPress原生编辑器或者“经典编辑器”，不奢求WordPress支持markdown了。</p>
+<h3 id="Cloudflare-Pages限制"><a href="#Cloudflare-Pages限制" class="headerlink" title="Cloudflare Pages限制"></a>Cloudflare Pages限制</h3><p>Cloudflare Pages 对单个静态文件的硬限制：25 MiB（≈26.2 MB） 。</p>
+<ul>
+<li><p>所有计划（Free&#x2F;Pro&#x2F;Business&#x2F;Enterprise）都一样，付费也不能提高这个上限 。</p>
+</li>
+<li><p>超过会直接报错： Error: Pages only supports files up to 25 MiB in size 。</p>
+</li>
+<li><p>常见超文件：大JS包、视频、安装包、大图片、缓存文件（如Next.js  .next&#x2F;cache ）。</p>
+</li>
+<li><p>Pages 是全球边缘节点分发的静态托管，25M是为了保证边缘缓存效率与上传&#x2F;部署稳定性 。</p>
+</li>
+<li><p>它不是对象存储，不适合放超大文件。</p>
+</li>
+<li><p>Free 计划：单站点最多 20,000 个文件；付费计划可到 100,000 。</p>
+</li>
+<li><p>构建超时：20 分钟 。</p>
+</li>
+<li><p>直接上传（拖拽）：最多 1,000 个文件 。</p>
+</li>
+</ul>
+<h1 id="三、步骤及成果"><a href="#三、步骤及成果" class="headerlink" title="三、步骤及成果"></a>三、步骤及成果</h1><ol>
+<li>使用WordPress 的 Simply Static 插件，全站导出了“木鱼琐语”。</li>
+<li>由于插件对路径的处理问题，手工调整了&#x2F;mysay&#x2F;的内容，保持了搜索引擎收录的原路径。</li>
+<li>打包压缩，部署到CloudFlarePages。</li>
+<li>调整将原WordPress（动态站）使用的<a target="_blank" rel="noopener" href="https://blog.muyu.org/">Blog.muyu.org</a>域名解析，并绑定到CloudFlarePages。</li>
+<li>至此：可以通过<a target="_blank" rel="noopener" href="https://blog.muyu.org/">Blog.muyu.org</a>访问自2004年的木鱼琐语的内容（MT版+WP版）。</li>
+</ol>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/blog-tech.html" rel="prev" title="MyBlog的技术栈">
+                  <i class="fa fa-angle-left"></i> MyBlog的技术栈
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/gridea-cname.html" rel="next" title="Gridea配置坑之域名">
+                  Gridea配置坑之域名 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">木鱼精灵</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

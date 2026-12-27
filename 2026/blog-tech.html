@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"example.com","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="2004年被广泛视为博客“走向主流”的元年。这一年，“blog”被《韦氏词典》评为年度词汇，标志其进入主流文化。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MyBlog的技术栈">
+<meta property="og:url" content="http://example.com/2026/blog-tech.html">
+<meta property="og:site_name" content="木鱼琐语">
+<meta property="og:description" content="2004年被广泛视为博客“走向主流”的元年。这一年，“blog”被《韦氏词典》评为年度词汇，标志其进入主流文化。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-04-04T06:42:52.000Z">
+<meta property="article:modified_time" content="2026-04-04T06:42:52.000Z">
+<meta property="article:author" content="木鱼精灵">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="http://example.com/2026/blog-tech">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://example.com/2026/blog-tech.html","path":"/2026/blog-tech.html","title":"MyBlog的技术栈"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>MyBlog的技术栈 | 木鱼琐语</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">木鱼琐语</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">木鱼精灵的Blog</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+  </div>
+</div>
+
+
+
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#MovableType%EF%BC%882004-01%EF%BC%89"><span class="nav-number">1.</span> <span class="nav-text">MovableType（2004.01）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Wordpress%EF%BC%882009-09%EF%BC%89"><span class="nav-number">2.</span> <span class="nav-text">Wordpress（2009.09）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%9D%99%E6%80%81%E7%AB%99%EF%BC%882026-03%EF%BC%89"><span class="nav-number">3.</span> <span class="nav-text">静态站（2026.03）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%AB%99%E7%82%B9%E6%83%85%E5%86%B5"><span class="nav-number">4.</span> <span class="nav-text">站点情况</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">木鱼精灵</p>
+  <div class="site-description" itemprop="description">用自然码的系统管理员</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">85</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://example.com/2026/blog-tech.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="木鱼精灵">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="木鱼琐语">
+      <meta itemprop="description" content="用自然码的系统管理员">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="MyBlog的技术栈 | 木鱼琐语">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          MyBlog的技术栈
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-04-04 14:42:52" itemprop="dateCreated datePublished" datetime="2026-04-04T14:42:52+08:00">2026-04-04</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/mysay/" itemprop="url" rel="index"><span itemprop="name">mysay</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>2004年被广泛视为博客“走向主流”的元年。<br>这一年，“blog”被《韦氏词典》评为年度词汇，标志其进入主流文化。</p>
+<span id="more"></span>
+
+<p>我也是在2004年以博客技术架构架设的博客，在这之前，其实在用传统的方式（大致是2000年10月左右）在记录WebLog——是的，网络日志，估计现在很多同学都不知道Blog的真实含义了吧？</p>
+<p>· 1994年：公认的首个博客由大学生贾斯汀·霍尔创建，主要分享个人生活。<br>· 1997年：“Weblog”（网络日志）术语被提出，博客从此有了名字。<br>· 1999年：概念简化：程序员Peter Merholz将“Weblog”缩写为“blog”，让这个词更易于传播。<br>· 1999年：工具普及：以 Blogger 为代表的免费自助建站平台诞生，极大地降低了技术门槛，推动了用户数量的第一次井喷。</p>
+<h1 id="MovableType（2004-01）"><a href="#MovableType（2004-01）" class="headerlink" title="MovableType（2004.01）"></a>MovableType（2004.01）</h1><p>我的博客最开始选的博客软件是MovableType，这是使用Perl语言的软件。当时我主要用的语言就是Perl，包括在网上选的虚拟主机也是支持CGI（好古早的名字）。</p>
+<h1 id="Wordpress（2009-09）"><a href="#Wordpress（2009-09）" class="headerlink" title="Wordpress（2009.09）"></a>Wordpress（2009.09）</h1><p>因为Perl程序Bug等原因，将MovableType的数据全部迁移到了Wordpress。这和自己当时主要用的语言也有关系，那时候主要使用PHP（PHP是世界上最好的语言）。<br>这期间，正式工作中接触的比较多的语言是Java，但毕竟Wordpress非常成熟，且Java主机也非常昂贵，所以没有因为自己熟悉语言的变更调整博客的架构。</p>
+<p>时间可以改变很多事情，包括自己早已不从事具体的技术工作了，博客更是早就退出了主流。<br>我在2011年曾写过一篇博文<a target="_blank" rel="noopener" href="https://mysay.muyu.org/post/wei-bo-huan-shi-bo-ke/">《微博还是博客》</a>，多年来博客受微博冲击，全网开启了“碎片化”阅读时代，2012年微信推出公众号，继承了博客的长文创作能力，博客已然势微。<br>2016年曾写过一篇博文<a target="_blank" rel="noopener" href="https://mysay.muyu.org/post/bo-ke-sheng-cun/">《博客还能够生存么？》</a>，这前后很多BSP关闭，2017-2018年博客大巴、网易博客等头部平台接连关闭或停止更新，标志着大众化博客时代彻底终结，博客作为独立产品正式退出历史舞台。<br>而自己，也在2016年写下<a target="_blank" rel="noopener" href="https://mysay.muyu.org/post/zan-shi-chi-kai/">《暂时离开》</a>后几乎停更。自2004年开始写博客到2016年，这12年也能改变不少，每个人都像是在人生旅途的忒修斯之船，哪怕是现在回望当时的博文，也会有淡淡的陌生感。</p>
+<p>但这期间，博客的域名、主机、Wordpress一直还在维护着，零零星星的也在更新。</p>
+<h1 id="静态站（2026-03）"><a href="#静态站（2026-03）" class="headerlink" title="静态站（2026.03）"></a>静态站（2026.03）</h1><p>工作原因不怎么接触技术了，但自己也还会在IT论坛瞎逛，当然也听了一耳朵的静态站点。其实，动态站也不是说有多难维护，PHP、MySQL版本升级，虚拟主机升级到云主机，包括弄个OSS，都不算什么。只是在现在的环境下，哪怕是纯从技术角度而言，也没有必要为没有撰写、没有流量的博客放一个24小时的“伺服器”——已经没有人需要“服务”了。<br>所以在我的概念里，这时候已经有点“墓地工程”的意思了。<br>纯技术的方案就不赘述了，大多是依托GitHub的各种框架：Hugo、Hexo、Jekyl、MkDocs、VuePress……还要考虑到GitHub典型的网络问题，还要考虑CDN。<br>既然是疲惫了，就选了一个最简单的方案：<a target="_blank" rel="noopener" href="https://mysay.muyu.org/post/gridea-he-github-diao-tong/">Gridea</a>。</p>
+<h1 id="站点情况"><a href="#站点情况" class="headerlink" title="站点情况"></a>站点情况</h1><p>整理下来，目前的站点情况：<br>WebSite : <a target="_blank" rel="noopener" href="http://www.muyu.org/">www.muyu.org</a> （EdgeOne），静态站点。<br>BlogSite：<a target="_blank" rel="noopener" href="https://blog.muyu.org/">blog.muyu.org</a> （CloudFlare），Wordpress导出托管在<a target="_blank" rel="noopener" href="https://mysay.pages.dev/">CloudFlare</a>的静态站点。<br>GitHubSite：<a target="_blank" rel="noopener" href="https://mysay.muyu.org/">mysay.muyu.org</a> （GitHub），Gridea+GitHub+EdgeOne的静态站点。<br>NotionSite : <a target="_blank" rel="noopener" href="https://mysay.notion.site/">mysay.notion.site</a>，用Notion顺道发布的站点，速度有点感人。<br>网易Lofter：<a target="_blank" rel="noopener" href="https://mysay.lofter.com/">mysay.lofter.com</a>，可以用手机顺手发点照片。</p>
+<p>互联网已经快没有人了，仅存的人也终将老去……</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/beian-warning.html" rel="prev" title="域名备案预警处理">
+                  <i class="fa fa-angle-left"></i> 域名备案预警处理
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/wordpress-cf.html" rel="next" title="动态网站（WordPress）静态化">
+                  动态网站（WordPress）静态化 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">木鱼精灵</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
