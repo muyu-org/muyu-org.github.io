@@ -1,0 +1,29 @@
+# Hexo 站点配置（木鱼琐语）
+title: 木鱼琐语
+subtitle: 木鱼精灵的Blog
+description: 用自然码的系统管理员
+author: 木鱼精灵
+language: zh-CN
+timezone: Asia/Shanghai
+
+# 站点地址（muyu-org.github.io 用户站点，Pages 从 main 分支提供服务）
+url: https://muyu-org.github.io
+permalink: :title/
+permalink_defaults:
+
+# 文章 Front Matter 中已自带 permalink（/年份/abbrlink.html），此处为兜底
+
+theme: next
+
+archive_generator:
+  per_page: 10
+  yearly: true
+  monthly: false
+  daily: false
+
+# 部署：构建产物直接替换 main 分支（Pages 服务 main）；源码在 source 分支
+# 旧 Gridea 站点已存档于 archive/gridea 分支
+deploy:
+  type: git
+  repo: https://github.com/muyu-org/muyu-org.github.io.git
+  branch: main
