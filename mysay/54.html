@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"blog.muyu.org","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="今天帮朋友开的电脑配置单配置一到三性能一次递减。配置一和配置二基本类似，主要是SATA的支持。配置一采用支持SATA的主板和硬盘，而配置二则采用了价格比较便宜的省略了SATA支持的主板，相应的，采用PATA接口的硬盘。配置一、二和配置三的主要区别是：前两者采用两条256M内存，使用双通道技术，后者仅使用了一条256M内存；前两者支持FSB 400，后者是333；前两者采用DVD而后者采用CD-RO">
+<meta property="og:type" content="article">
+<meta property="og:title" content="今天帮朋友开的电脑配置单">
+<meta property="og:url" content="https://blog.muyu.org/mysay/54.html">
+<meta property="og:site_name" content="木鱼琐语">
+<meta property="og:description" content="今天帮朋友开的电脑配置单配置一到三性能一次递减。配置一和配置二基本类似，主要是SATA的支持。配置一采用支持SATA的主板和硬盘，而配置二则采用了价格比较便宜的省略了SATA支持的主板，相应的，采用PATA接口的硬盘。配置一、二和配置三的主要区别是：前两者采用两条256M内存，使用双通道技术，后者仅使用了一条256M内存；前两者支持FSB 400，后者是333；前两者采用DVD而后者采用CD-RO">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2004-02-08T07:50:02.000Z">
+<meta property="article:modified_time" content="2004-02-08T07:50:02.000Z">
+<meta property="article:author" content="木鱼精灵">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://blog.muyu.org/mysay/54">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://blog.muyu.org/mysay/54.html","path":"/mysay/54.html","title":"今天帮朋友开的电脑配置单"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>今天帮朋友开的电脑配置单 | 木鱼琐语</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">木鱼琐语</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">木鱼精灵的Blog</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BB%8A%E5%A4%A9%E5%B8%AE%E6%9C%8B%E5%8F%8B%E5%BC%80%E7%9A%84%E7%94%B5%E8%84%91%E9%85%8D%E7%BD%AE%E5%8D%95"><span class="nav-number">1.</span> <span class="nav-text">今天帮朋友开的电脑配置单</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">木鱼精灵</p>
+  <div class="site-description" itemprop="description">用自然码的系统管理员</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1245</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">6</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="cc-license animated" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/zh-CN" class="cc-opacity" rel="noopener" target="_blank"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></a>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/54.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="木鱼精灵">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="木鱼琐语">
+      <meta itemprop="description" content="用自然码的系统管理员">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="今天帮朋友开的电脑配置单 | 木鱼琐语">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          今天帮朋友开的电脑配置单
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2004-02-08 15:50:02" itemprop="dateCreated datePublished" datetime="2004-02-08T15:50:02+08:00">2004-02-08</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/it/" itemprop="url" rel="index"><span itemprop="name">it</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h1 id="今天帮朋友开的电脑配置单"><a href="#今天帮朋友开的电脑配置单" class="headerlink" title="今天帮朋友开的电脑配置单"></a>今天帮朋友开的电脑配置单</h1><p>配置一到三性能一次递减。<br>配置一和配置二基本类似，主要是SATA的支持。<br>配置一采用支持SATA的主板和硬盘，而配置二则采用了价格比较便宜的省略了SATA支持的主板，相应的，采用PATA接口的硬盘。<br>配置一、二和配置三的主要区别是：<br>前两者采用两条256M内存，使用双通道技术，后者仅使用了一条256M内存；<br>前两者支持FSB 400，后者是333；<br>前两者采用DVD而后者采用CD-ROM；<br>前两者硬盘是8M缓存而后者是2M缓存。<br>强烈推荐不再变动的是鼠标和键盘。我配的机器一般推荐这两款配件，因为手感较好且价格适中。<br>显卡芯片采用Nvidia GF4 MX440-8x-64M，品牌可根据自己的偏爱选择，个人比较偏爱丽台的，丽台有一款丽台 A180 Cinema，是这种芯片，且有电视卡，如果有电视卡的需求，可以考虑哦^_^不过价格较贵，将近￥1000.00如果没有这个需求，可以考虑艾尔莎 影雷者 518 ，￥580，采用二线厂家的也可以，价格更加便宜。<br>硬盘容量可根据自己的需要选择，不过现在硬盘便宜且网络电影很多，目前，一款80G的硬盘应该是比较合适的。<br>音箱我比较偏爱漫步者R1000TC北美版，这款是两个木质音箱的，没有低音炮，如果你喜欢有低音炮的，可以选购另外一款R201T Ⅱ的。<br>光驱可以在三星和明基里面任选。<br>配置一：<br>CPU：AMD Athlon XP 2500+（0.13盒）￥795.00<br>散热器：九州风神 AE-2388+ 超静音型　￥120.00<br>主板：磐正 EP-8RDA3+ 2.0(支持双通道DDR技术，支持SATA) ￥750.00<br>显卡：Nvidia GF4 MX440-8x-64M ￥360.00<br>内存：金士顿 256MB DDR 400 *2 ￥375.00 * 2 （总计512M内存）<br>硬盘：希捷 酷鱼7200.7 Plus 80G 7200转 8M SATA￥640.00<br>机箱（电源）：爱国者 月光宝盒 T01&#x2F; 长城电源 ￥300<br>光驱：①三星 金将军16XDVD 超级版￥300.00<br>②明基 DVP1650S 银色月光　￥300.00<br>键盘：BenQ　52M ￥95.00<br>鼠标：罗技　网际旋貂 ￥50.00<br>音箱：①：漫步者　R1000TC北美版 ￥140.00<br>②：漫步者　R201T-II ￥120.00<br>配置二：<br>CPU：AMD Athlon XP 2500+（0.13盒）￥795.00<br>散热器：九州风神 AE-2388+ 超静音型　￥120.00<br>主板：磐正 EP-8RDA3I(支持双通道DDR技术，省略了SATA) ￥560.00<br>显卡：Nvidia GF4 MX440-8x-64M ￥360.00<br>内存：金士顿 256MB DDR 400 *2 ￥375.00 * 2 （总计512M内存）<br>硬盘：希捷 酷鱼7200.7 Plus 80G 7200转 8M ￥640.00<br>机箱（电源）：爱国者 月光宝盒 T01&#x2F; 长城电源 ￥300<br>光驱：①三星 金将军16XDVD 超级版￥300.00<br>②明基 DVP1650S 银色月光　￥300.00<br>键盘：BenQ　52M ￥95.00<br>鼠标：罗技　网际旋貂 ￥50.00<br>音箱：①：漫步者　R1000TC北美版 ￥140.00<br>②：漫步者　R201T-II ￥120.00<br>配置三：<br>CPU：散装Athlon XP 1800+Athlon ￥445.00<br>散热器：CoolerMaster 酷冷-R71　￥60.00<br>主板：微星 KT4AV-L(MS-6712) ￥540.00<br>显卡：Nvidia GF4 MX440-8x-64M ￥360.00<br>内存：现代　 256MB DDR 333 ￥295.00<br>硬盘：Ⅰ：希捷 酷鱼7200.7 Plus 80G 7200转 2M ￥585.00<br>Ⅱ：希捷 酷鱼7200.7 Plus 40G 7200转 2M ￥480.00<br>机箱（电源）：爱国者 月光宝盒 T01&#x2F; 长城电源 ￥300<br>光驱：三星 金将军52X CDROM<br>键盘：BenQ　52M ￥95.00<br>鼠标：罗技　网际旋貂 ￥50.00<br>音箱：①：漫步者　R1000TC北美版 ￥140.00<br>②：漫步者　R201T-II ￥120.00<br>_______________________________________________________________<br>关于硬盘：<br>近年来，希捷在产品方面表现优异，新品不断。在推出酷鱼V串行版探路之后，主力酷鱼7200.7无疑是今年市场上最耀眼的产品。酷鱼7200.7系列其包括酷鱼7200.7和酷鱼7200.7 Plus两款。酷鱼7200.7和酷鱼7200.7 Plus和原来的酷鱼硬盘比较其实主要就是在单碟容量上进行了改进，酷鱼7200.7和7200.7 Plus采用了单碟80GB容量设计，寻道时间都为8.5ms。值得一提的是，目前希捷已经推出了单碟容量为100GB的产品。<br>两者的区别在于酷鱼7200.7采用2MB缓存设计，而酷鱼7200.7 Plus则采用的8MB缓存。两款产品均为7200转，酷鱼7200.7的产品范围包括40GB、80GB、120GB和160G、200GB几种。酷鱼7200.7 Plus版本又分两个版。一个版本是使用PATA接口，主板不支持SATA接口的用户也能用到8MB缓存的硬盘；另一版本就是使用SATA接口，也是目前最具性价比的串行硬盘。酷鱼7200.7和酷鱼7200.7 Plus都沿用了OftSonic流体轴承马达(FDB)设计，所以在工作噪音上和过去的酷鱼IV和酷鱼V差不多。<br>目前希捷硬盘在国内的正式代理商有四家，分别是雷射电脑有限公司、伟仕电脑(香港)有限公司、广源行有限公司和深圳市科邦电脑技术有限责任公司。它们将所提供的散包、2MB缓存版本的正品硬盘都是提供一年质保，而8MB缓存版本则提供三年质保。不过，最近希捷与镭射联合推出了具有两年质保期限的盒装硬盘产品。希捷盒装的硬盘与之前的一年保产品没有多大的差别，只不过改换了盒装并在外盒正面贴上“两年保修”的黄色标贴。此种盒装希捷硬盘的价格要比一年质保的希捷硬盘贵100元左右，因此你就要在100元和1年质保之间进行取舍了。在质保期间，希捷的硬盘在售后服务方面主要由厂商所提供的专门硬盘测试软件检测，如果可以确认硬盘是由本身质量所导致的，一般在1—7日内进行更换。<br>对于水货问题，希捷的官方网站提供硬盘序列号查询服务来方便用户来鉴别产品的正、水：登录<a target="_blank" rel="noopener" href="http://support.seagate.com/customer/warranty_validation_multi_cn.jsp%E9%A1%B5%E9%9D%A2%EF%BC%8C%E8%BE%93%E5%85%A5%E7%A1%AC%E7%9B%98%E6%A0%87%E7%AD%BE%E4%B8%8A%E7%9A%84Model%E4%B8%8ES/N%E7%A0%81%E5%B0%B1%E5%8F%AF%E4%BB%A5%E9%A9%AC%E4%B8%8A%E7%9F%A5%E9%81%93%E6%82%A8%E7%9A%84%E7%A1%AC%E7%9B%98%E7%9A%84%E8%AF%A6%E7%BB%86%E4%BF%9D%E4%BF%AE%E6%9C%9F%E9%99%90%E4%BB%A5%E5%8F%8A%E6%98%AF%E5%93%AA%E4%B8%80%E5%AE%B6%E4%BB%A3%E7%90%86%E5%95%86%E7%9A%84%E4%BA%A7%E5%93%81%EF%BC%8C%E4%BD%A0%E4%B9%9F%E5%8F%AF%E4%BB%A5Email%E5%8F%91%E9%80%81%E5%88%B0seagate.support@teleservices.com.cn%E8%BF%9B%E8%A1%8C%E6%9F%A5%E8%AF%A2%E3%80%82%E4%B8%8D%E8%BF%87%E6%9C%80%E7%9B%B4%E6%8E%A5%E7%9A%84%E6%96%B9%E6%B3%95%E6%98%AF%E9%80%9A%E8%BF%87%E5%B8%8C%E6%8D%B7%E5%BC%80%E9%80%9A%E7%9A%84800%E5%85%8D%E8%B4%B9%E7%94%B5%E8%AF%9D---800-810-9668%EF%BC%88%E7%9B%B4%E6%8B%A8%E5%8F%B7%E7%A0%81%E6%98%AF86-10-62255336%EF%BC%89%E6%9D%A5%E6%9F%A5%E8%AF%A2%E3%80%82/">http://support.seagate.com/customer/warranty_validation_multi_cn.jsp页面，输入硬盘标签上的Model与S/N码就可以马上知道您的硬盘的详细保修期限以及是哪一家代理商的产品，你也可以Email发送到seagate.support@teleservices.com.cn进行查询。不过最直接的方法是通过希捷开通的800免费电话---800-810-9668（直拨号码是86-10-62255336）来查询。\</a><br>希捷中国官方网站：<a target="_blank" rel="noopener" href="http://www.seagate-asia.com/sgt/china/homepage.jsp">http://www.seagate-asia.com/sgt/china/homepage.jsp</a></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>原作者： </strong>木鱼精灵
+  </li>
+  <li class="post-copyright-link">
+      <strong>本文链接：</strong>
+      <a href="https://blog.muyu.org/mysay/54.html" title="今天帮朋友开的电脑配置单">https://blog.muyu.org/mysay/54.html</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/zh-CN" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/mysay/51.html" rel="prev" title="点一盏心灯">
+                  <i class="fa fa-angle-left"></i> 点一盏心灯
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2004/yao-yuan-de-ji-yi.html" rel="next" title="遥远的记忆">
+                  遥远的记忆 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">木鱼精灵</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"blog.muyu.org","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="ü（v）——跟着儿子学拼音最近折腾Linux的自然码输入法。感觉输入某些汉字有些不顺，后来发现其中有个细节，就是自然码码表中，机械的将ü一律用v代替，导致声母jqx与ü的字，必须使用jv、qv、xv输入。 根据《汉语拼音方案》中的全部字母只有ü是附加符号的字母，是拉丁字母表里所没有的。另外，汉语拼音的调号，规定是标在主要元音上的，若过多地在ü上再加调号，看起来不太清楚；或者ü之后紧跟着的是调号的主">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ü（v）——跟着儿子学拼音">
+<meta property="og:url" content="https://blog.muyu.org/mysay/2585.html">
+<meta property="og:site_name" content="木鱼琐语">
+<meta property="og:description" content="ü（v）——跟着儿子学拼音最近折腾Linux的自然码输入法。感觉输入某些汉字有些不顺，后来发现其中有个细节，就是自然码码表中，机械的将ü一律用v代替，导致声母jqx与ü的字，必须使用jv、qv、xv输入。 根据《汉语拼音方案》中的全部字母只有ü是附加符号的字母，是拉丁字母表里所没有的。另外，汉语拼音的调号，规定是标在主要元音上的，若过多地在ü上再加调号，看起来不太清楚；或者ü之后紧跟着的是调号的主">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2021-12-25T09:30:24.000Z">
+<meta property="article:modified_time" content="2026-12-28T10:44:56.000Z">
+<meta property="article:author" content="木鱼精灵">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://blog.muyu.org/mysay/2585">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://blog.muyu.org/mysay/2585.html","path":"/mysay/2585.html","title":"ü（v）——跟着儿子学拼音"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>ü（v）——跟着儿子学拼音 | 木鱼琐语</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">木鱼琐语</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">木鱼精灵的Blog</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#u%EF%BC%88v%EF%BC%89%E2%80%94%E2%80%94%E8%B7%9F%E7%9D%80%E5%84%BF%E5%AD%90%E5%AD%A6%E6%8B%BC%E9%9F%B3"><span class="nav-number">1.</span> <span class="nav-text">ü（v）——跟着儿子学拼音</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">木鱼精灵</p>
+  <div class="site-description" itemprop="description">用自然码的系统管理员</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1245</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">6</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="cc-license animated" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/zh-CN" class="cc-opacity" rel="noopener" target="_blank"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></a>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/2585.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="木鱼精灵">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="木鱼琐语">
+      <meta itemprop="description" content="用自然码的系统管理员">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="ü（v）——跟着儿子学拼音 | 木鱼琐语">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          ü（v）——跟着儿子学拼音
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2021-12-25 17:30:24" itemprop="dateCreated datePublished" datetime="2021-12-25T17:30:24+08:00">2021-12-25</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-28 18:44:56" itemprop="dateModified" datetime="2026-12-28T18:44:56+08:00">2026-12-28</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/it/" itemprop="url" rel="index"><span itemprop="name">it</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h1 id="u（v）——跟着儿子学拼音"><a href="#u（v）——跟着儿子学拼音" class="headerlink" title="ü（v）——跟着儿子学拼音"></a>ü（v）——跟着儿子学拼音</h1><p>最近折腾Linux的自然码输入法。感觉输入某些汉字有些不顺，后来发现其中有个细节，就是自然码码表中，机械的将ü一律用v代替，导致声母jqx与ü的字，必须使用jv、qv、xv输入。</p>
+<p>根据《汉语拼音方案》中的全部字母只有ü是附加符号的字母，是拉丁字母表里所没有的。另外，汉语拼音的调号，规定是标在主要元音上的，若过多地在ü上再加调号，看起来不太清楚；或者ü之后紧跟着的是调号的主要元音，也不好看。在普通话里，以ü为韵头的音节及ｊ、q、x与ü相拼的音节非常多，如果不去掉ü上的两点，那么拼音读物（包括小学低年级语文课本）上就会出现密密麻麻的点子，再加上ü上面的四种调号，显得既乱又难看。</p>
+<p><strong>《汉语拼音方案》规定：1.ü开头的音节将ü改变yu；2.j、q、x与ü相拼时将ü改为u</strong>，就大大缩小了附加符号ü这个字母的使用范围。 《汉语拼音方案》作出此规定，也是为了跟国际接轨。</p>
+<p>所以，并不应该存在jv、qv、xv以及yv，而应该是ju、qu、xu以及yu。另外的ü单韵母两拼音节，还有nü、lü，但因为nu、lu的存在，不能省两点，所以码表中保留nv、lv是正确的。</p>
+<p>所以，网上的其他输入法挂在自然码码表方案，<strong>如果存在jv、qv、xv、yv的编码，应当一律替换为ju、qu、xu、yu</strong>。当然了，这还是要看个人习惯，如果自己已经习惯所有的ü用v输入，则完全不需要修改码表。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>原作者： </strong>木鱼精灵
+  </li>
+  <li class="post-copyright-link">
+      <strong>本文链接：</strong>
+      <a href="https://blog.muyu.org/mysay/2585.html" title="ü（v）——跟着儿子学拼音">https://blog.muyu.org/mysay/2585.html</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/zh-CN" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/mysay/2584.html" rel="prev" title="统信UOS输入法安装评测暨自然码攻略">
+                  <i class="fa fa-angle-left"></i> 统信UOS输入法安装评测暨自然码攻略
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2021/2022-yuan-dan.html" rel="next" title="2022元旦">
+                  2022元旦 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">木鱼精灵</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

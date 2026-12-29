@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"blog.muyu.org","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="在WordPress中使用Markdown语法 一分钟阅读：安装Markup Markdown编辑器，让WordPress支持md；使用Typora等专业MD编辑器编辑，复制到WordPress。WordPress存储的源文件为md格式。  一、背景\WordPress自带文档编辑器（包括新版编辑器（支持块）及WordPress经典编辑器），但并不支持Markdown。如果WordPress只是输">
+<meta property="og:type" content="article">
+<meta property="og:title" content="在WordPress中使用Markdown语法">
+<meta property="og:url" content="https://blog.muyu.org/mysay/2719.html">
+<meta property="og:site_name" content="木鱼琐语">
+<meta property="og:description" content="在WordPress中使用Markdown语法 一分钟阅读：安装Markup Markdown编辑器，让WordPress支持md；使用Typora等专业MD编辑器编辑，复制到WordPress。WordPress存储的源文件为md格式。  一、背景\WordPress自带文档编辑器（包括新版编辑器（支持块）及WordPress经典编辑器），但并不支持Markdown。如果WordPress只是输">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2025-09-06T09:35:58.000Z">
+<meta property="article:modified_time" content="2025-09-06T09:46:03.000Z">
+<meta property="article:author" content="木鱼精灵">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://blog.muyu.org/mysay/2719">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://blog.muyu.org/mysay/2719.html","path":"/mysay/2719.html","title":"在WordPress中使用Markdown语法"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>在WordPress中使用Markdown语法 | 木鱼琐语</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">木鱼琐语</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">木鱼精灵的Blog</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9C%A8WordPress%E4%B8%AD%E4%BD%BF%E7%94%A8Markdown%E8%AF%AD%E6%B3%95"><span class="nav-number">1.</span> <span class="nav-text">在WordPress中使用Markdown语法</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E8%83%8C%E6%99%AF"><span class="nav-number">1.1.</span> <span class="nav-text">一、背景\</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%96%B9%E6%A1%88"><span class="nav-number">1.2.</span> <span class="nav-text">二、方案\</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%EF%BC%88%E4%B8%80%EF%BC%89WP-Editor-md"><span class="nav-number">1.2.1.</span> <span class="nav-text">（一）WP Editor.md\</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%EF%BC%88%E4%BA%8C%EF%BC%89Markup-Markdown%EF%BC%88%E2%98%85%E5%BD%93%E5%89%8D%E4%BD%BF%E7%94%A8%EF%BC%89"><span class="nav-number">1.2.2.</span> <span class="nav-text">（二）Markup Markdown（★当前使用）\</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%EF%BC%88%E4%B8%89%EF%BC%89Typora"><span class="nav-number">1.2.3.</span> <span class="nav-text">（三）Typora\</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-WP-Githuber-MD"><span class="nav-number">1.2.4.</span> <span class="nav-text">1. WP Githuber MD\</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-Jetpack%EF%BC%88Markdown%E6%A8%A1%E5%9D%97%EF%BC%89"><span class="nav-number">1.2.5.</span> <span class="nav-text">2. Jetpack（Markdown模块）\</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-Markdown-Editor-by-WP-Editor-md"><span class="nav-number">1.2.6.</span> <span class="nav-text">3. Markdown Editor by WP Editor.md\</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-Stackable%EF%BC%88%E5%8C%BA%E5%9D%97%E7%BC%96%E8%BE%91%E5%99%A8%E5%A2%9E%E5%BC%BA%E6%8F%92%E4%BB%B6%EF%BC%89"><span class="nav-number">1.2.7.</span> <span class="nav-text">4. Stackable（区块编辑器增强插件）\</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9%E9%80%82%E5%90%88%E7%9A%84%E6%8F%92%E4%BB%B6%EF%BC%9F"><span class="nav-number">1.2.8.</span> <span class="nav-text">如何选择适合的插件？\</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BB%93%E8%AF%AD"><span class="nav-number">1.2.9.</span> <span class="nav-text">结语\</span></a></li></ol></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">木鱼精灵</p>
+  <div class="site-description" itemprop="description">用自然码的系统管理员</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1245</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">6</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="cc-license animated" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/zh-CN" class="cc-opacity" rel="noopener" target="_blank"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></a>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/2719.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="木鱼精灵">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="木鱼琐语">
+      <meta itemprop="description" content="用自然码的系统管理员">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="在WordPress中使用Markdown语法 | 木鱼琐语">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          在WordPress中使用Markdown语法
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2025-09-06 17:35:58 / 修改时间：17:46:03" itemprop="dateCreated datePublished" datetime="2025-09-06T17:35:58+08:00">2025-09-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/it/" itemprop="url" rel="index"><span itemprop="name">it</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h1 id="在WordPress中使用Markdown语法"><a href="#在WordPress中使用Markdown语法" class="headerlink" title="在WordPress中使用Markdown语法"></a>在WordPress中使用Markdown语法</h1><blockquote>
+<p>一分钟阅读：安装Markup Markdown编辑器，让WordPress支持md；使用Typora等专业MD编辑器编辑，复制到WordPress。WordPress存储的源文件为md格式。</p>
+</blockquote>
+<h2 id="一、背景"><a href="#一、背景" class="headerlink" title="一、背景\"></a>一、背景\</h2><p>WordPress自带文档编辑器（包括新版编辑器（支持块）及WordPress经典编辑器），但并不支持Markdown。如果WordPress只是输出端，将类似Obsidian、Joplin编辑的md文档拷贝过来，直接发布的话，就是看见的md文档本身而没有格式。那么，如何在WordPress中使用Markdown进行文章的编辑和发布呢？</p>
+<h2 id="二、方案"><a href="#二、方案" class="headerlink" title="二、方案\"></a>二、方案\</h2><h3 id="（一）WP-Editor-md"><a href="#（一）WP-Editor-md" class="headerlink" title="（一）WP Editor.md\"></a>（一）WP Editor.md\</h3><p>原生的WordPress Editor是不支持MD的格式的，所以就需要插件——WP Editor.md，这是个在github开源的插件，能够让WP Editor支持Markdown语法并实时预览。该插件支持MD的标准语法和扩展语法，所以不用担心表格、公式等无法渲染，不熟悉的同学可以去Markdown 语法教程查阅。<br>（网上说的，我没找到）</p>
+<h3 id="（二）Markup-Markdown（★当前使用）"><a href="#（二）Markup-Markdown（★当前使用）" class="headerlink" title="（二）Markup Markdown（★当前使用）\"></a>（二）Markup Markdown（★当前使用）\</h3><p>作者：Pierre-Henri Lavigne ，当前版本： 3.20.10。<br>Markup Markdown这个插件的作用是：在编辑文章时，它会把默认的Gutenberg块编辑器（或者老式的TinyMCE编辑器）替换成EasyMDE编辑器。EasyMDE是一个基于CodeMirror的Markdown编辑器，用起来更简单直观。<br>当你用这个编辑器写文章时，内容会以Markdown语法保存到数据库里。然后，当文章在前台显示时，WordPress会通过自带的过滤器和Parsedown PHP库，把Markdown语法转换成正常的网页内容，这样读者看到的文章就是排版好的样子了。<br>简单来说，这个插件让你可以用Markdown语法写文章，写起来更轻松，显示效果也很好。<br>简单说：启用该编辑器后，替换 Gutenberg 块编辑器，WordPress存储的源文件就是md文件，编辑器支持实时渲染（有点类似Joplin），并且发布时就直接渲染为html发布了。<br>（缺点：网页版，即便支持了Markdown，编辑时的排版也不是那么好看）。</p>
+<h3 id="（三）Typora"><a href="#（三）Typora" class="headerlink" title="（三）Typora\"></a>（三）Typora\</h3><p>安装好插件之后虽然可以实现md的编辑和预览，但由于是Web端的编辑器，所以整体的体验不是很好。这个时候就需要专业的MD编辑器——Typora。界面简洁，功能完善，所见即所得，还能搭配图片上传的插件实现复制上传（后面介绍）。<br>（当然，使用Joplin、Obsidian也是一样的，只是Typora更美观一点）</p>
+<p>参考：<a target="_blank" rel="noopener" href="https://blog.csdn.net/Mescal_CFH/article/details/118829016">https://blog.csdn.net/Mescal_CFH/article/details/118829016</a></p>
+<hr>
+<p>还有其他更多Wordpress的编辑器，可以参考：</p>
+<p>在WordPress中撰写内容时，Markdown因其简洁高效的语法而备受开发者、博主和技术写作者的青睐。然而，WordPress默认编辑器并不原生支持Markdown，因此用户需要借助插件来实现这一功能。本文将介绍几款优秀的WordPress Markdown编辑器插件，并分析它们的特点及使用方法。</p>
+<h3 id="1-WP-Githuber-MD"><a href="#1-WP-Githuber-MD" class="headerlink" title="1. WP Githuber MD\"></a>1. WP Githuber MD\</h3><p>特点：<br>支持实时预览，可在Markdown和可视化编辑模式间切换。<br>内置代码高亮、表格支持、任务列表等功能。<br>兼容Github Flavored Markdown（GFM）。<br>适用场景：适合需要代码高亮和技术文档编写的用户。<br>（2024年因为安全问题已经下线。）</p>
+<h3 id="2-Jetpack（Markdown模块）"><a href="#2-Jetpack（Markdown模块）" class="headerlink" title="2. Jetpack（Markdown模块）\"></a>2. Jetpack（Markdown模块）\</h3><p>特点：<br>由WordPress官方团队开发，稳定性高。<br>支持Markdown语法，但功能较为基础。<br>需注册Jetpack账号并启用Markdown模块。<br>适用场景：适合追求轻量级解决方案的普通用户。</p>
+<h3 id="3-Markdown-Editor-by-WP-Editor-md"><a href="#3-Markdown-Editor-by-WP-Editor-md" class="headerlink" title="3. Markdown Editor by WP Editor.md\"></a>3. Markdown Editor by WP Editor.md\</h3><p>特点：<br>提供类似Typora的流畅编辑体验。<br>支持图片拖拽上传、LaTeX数学公式。<br>可自定义主题和快捷键。<br>适用场景：适合学术写作或需要复杂排版的用户。</p>
+<h3 id="4-Stackable（区块编辑器增强插件）"><a href="#4-Stackable（区块编辑器增强插件）" class="headerlink" title="4. Stackable（区块编辑器增强插件）\"></a>4. Stackable（区块编辑器增强插件）\</h3><p>特点：<br>通过Gutenberg区块编辑器支持Markdown。<br>提供丰富的预设样式和布局选项。<br>适合与页面构建工具配合使用。<br>适用场景：适合习惯区块编辑器但需要Markdown灵活性的用户。</p>
+<h3 id="如何选择适合的插件？"><a href="#如何选择适合的插件？" class="headerlink" title="如何选择适合的插件？\"></a>如何选择适合的插件？\</h3><p>需求优先：<br>若需代码高亮，选择WP Githuber MD；<br>若需LaTeX支持，选择WP Editor.md。<br>兼容性：确保插件与当前WordPress版本及主题兼容。<br>性能影响：功能越复杂，可能对网站速度影响越大，需权衡利弊。</p>
+<h3 id="结语"><a href="#结语" class="headerlink" title="结语\"></a>结语\</h3><p>Markdown能大幅提升写作效率，而选择合适的插件是关键。无论是技术博主、内容创作者还是学术研究者，上述插件都能满足不同场景的需求。建议先试用免费版本，再根据实际体验决定是否升级付费功能。</p>
+<p>来自：<a target="_blank" rel="noopener" href="https://www.suyamarketing.com/product/201758.html">https://www.suyamarketing.com/product/201758.html</a></p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>原作者： </strong>木鱼精灵
+  </li>
+  <li class="post-copyright-link">
+      <strong>本文链接：</strong>
+      <a href="https://blog.muyu.org/mysay/2719.html" title="在WordPress中使用Markdown语法">https://blog.muyu.org/mysay/2719.html</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/zh-CN" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/mysay/2716.html" rel="prev" title="WordPress转Markdown格式">
+                  <i class="fa fa-angle-left"></i> WordPress转Markdown格式
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/mysay/2726.html" rel="next" title="先天太极八卦图">
+                  先天太极八卦图 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">木鱼精灵</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

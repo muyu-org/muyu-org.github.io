@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"blog.muyu.org","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="Windows2K&#x2F;XP技巧【关闭自动扫描光盘程序】在Windows XP系统中，当在光驱中放入光盘或将USB软&#x2F;硬盘接上电脑时，系统都会自作主张地将光驱或USB软&#x2F;硬盘扫描一遍，同时提示你是否播放里面的图片、视频、音乐等文件，你得一次次手动关闭它们，非常麻烦，想让系统不这么自作聪明，可以这么来干：在“开始”菜单的“运行”中键入“gpedit.msc”，运行“组策略”">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Windows2K&#x2F;XP技巧">
+<meta property="og:url" content="https://blog.muyu.org/mysay/157.html">
+<meta property="og:site_name" content="木鱼琐语">
+<meta property="og:description" content="Windows2K&#x2F;XP技巧【关闭自动扫描光盘程序】在Windows XP系统中，当在光驱中放入光盘或将USB软&#x2F;硬盘接上电脑时，系统都会自作主张地将光驱或USB软&#x2F;硬盘扫描一遍，同时提示你是否播放里面的图片、视频、音乐等文件，你得一次次手动关闭它们，非常麻烦，想让系统不这么自作聪明，可以这么来干：在“开始”菜单的“运行”中键入“gpedit.msc”，运行“组策略”">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2004-11-17T08:27:41.000Z">
+<meta property="article:modified_time" content="2004-11-17T08:27:41.000Z">
+<meta property="article:author" content="木鱼精灵">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://blog.muyu.org/mysay/157">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://blog.muyu.org/mysay/157.html","path":"/mysay/157.html","title":"Windows2K/XP技巧"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Windows2K/XP技巧 | 木鱼琐语</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">木鱼琐语</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">木鱼精灵的Blog</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Windows2K-XP%E6%8A%80%E5%B7%A7"><span class="nav-number">1.</span> <span class="nav-text">Windows2K&#x2F;XP技巧</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">木鱼精灵</p>
+  <div class="site-description" itemprop="description">用自然码的系统管理员</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1245</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">6</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="cc-license animated" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/zh-CN" class="cc-opacity" rel="noopener" target="_blank"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></a>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/157.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="木鱼精灵">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="木鱼琐语">
+      <meta itemprop="description" content="用自然码的系统管理员">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Windows2K&#x2F;XP技巧 | 木鱼琐语">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Windows2K/XP技巧
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2004-11-17 16:27:41" itemprop="dateCreated datePublished" datetime="2004-11-17T16:27:41+08:00">2004-11-17</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/it/" itemprop="url" rel="index"><span itemprop="name">it</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h1 id="Windows2K-XP技巧"><a href="#Windows2K-XP技巧" class="headerlink" title="Windows2K&#x2F;XP技巧"></a>Windows2K&#x2F;XP技巧</h1><p>【关闭自动扫描光盘程序】<br>在Windows XP系统中，当在光驱中放入光盘或将USB软&#x2F;硬盘接上电脑时，系统都会自作主张地将光驱或USB软&#x2F;硬盘扫描一遍，同时提示你是否播放里面的图片、视频、音乐等文件，你得一次次手动关闭它们，非常麻烦，想让系统不这么自作聪明，可以这么来干：<br>在“开始”菜单的“运行”中键入“gpedit.msc”，运行“组策略”程序。在组策略窗口左边一栏中，打开 “计算机配置”，选择“管理模板”下的“系统”，在右边的配置栏中找到“关闭自动播放”并双击它，这时就会弹出“属性”设置标签。在“属性”设置标签中选择“已启用”，“关闭自动播放”下拉列表中选择“所有驱动器”。这样以后你就不用担心WinXP的“自动播放”功能带来的麻烦了。<br>当然，如果你只是想禁止系统扫描某个驱动器(如USB硬盘)上的文件，可采用下面的方法。先连上你的USB硬盘，让系统将它识别出来。然后打开“我的电脑”，选择USB硬盘上的某个分区，按鼠标右键，会弹出磁盘属性窗口，选取“自动播放”标签，将所有内容的类型都选择为不执行操作。如果USB硬盘有多个分区，对所有分区都进行同样的操作，这样当你将USB驱动器拔掉再重新接上时，系统会将USB硬盘识别出来，而不会反复问你是否播放USB硬盘中的文件了。<br>【给乱动自己电脑的用户留言警告】<br>“控制面板”中点击“管理工具”，找到“本地安全策略”快捷方式，打开“本地安全设置”，在窗口的左侧选择“本地策略→安全选项”，在右边的窗口中可以看到有“交互式登录：用户试图登录时消息标题”和“交互式登录：用户试图登录时消息文字”两项。分别在这两项上双击鼠标左键，在弹出的“交互式登录：用户试图登录时消息标题属性”与“交互式登录：用户试图登录时消息文字属性”对话框中分别输入要提示信息的标题与消息文字。如在标题中输入“警告”，在消息文字中输入“本机存有重要数据，请不要使用”等信息。再次启动Windows XP系统时，在出现用户登录的欢迎界面之前会弹出一个对话框，该对话框中显示的就是你设置的提示信息。<br>【安装Windows 2000时充分利用系统的内存】<br>Windows 2000安装系统默认的内存为32MB。把安装盘的所有文件拷贝到硬盘，用Word打开I386目录下的Txtsetup.sif文件，把RequiredMemory后面的数值改为实际数值。这样机器在安装系统过程中就可以充分利用系统内存。<br>【Windows 2000中自动关闭停止响应的程序】<br>在Windows 2000操作系统中，可以设置系统自动关闭停止响应的程序，只要你点桌面上的“开始”→“运行”，再键入regedit.exe命令，按确定后进入 “HKEY_CURRENT_USER＼Control Pane＼Desktop”中，双击AutoEndTasks，在弹出的对话框中将数据设置位“1”就可以了。<br>【恢复Win2000中的个人配置】<br>Windows 2000是把个人配置文件放在Eocuments and Settings下(这里假设Windows 2000装在E盘)。那里有几个文件夹，分别对应不同的用户。所以只要windows用这个文件夹的个人配置就可以恢复以前的配置了。打开“开始”菜单→ “程序”→“管理工具”→“计算机管理”，打开本地用户和组，然后选择用户，接着从右边选择你的用户(我这里选Administrator)，双击打开它的属性窗口，然后选择“配置文件”页，在“配置文件路径”框内填入你要恢复的配置文件所在的路径。然后按确定保存并关闭窗口。最后重新启动windows 就可以了。<br>【安全的Windows】<br>如下服务是一定要禁止的：<br>Remote Registry Service<br>RunAs Service<br>Task Scheduler<br>Telnet<br>Windows Time<br>其他不必要的服务可以设为手动方式。<br>SNMP Service和SNMP Trap Service最好也关掉，要用的话，把管理公共字改掉。<br>为了安全起见，需要设置成为按下Ctrl＋Alt＋Delete登录，很简单：打开“控制面板”中的“用户和密码”，在“高级选项”页中，选中”要求用户在登陆之前按Ctrl＋Alt＋Delete”就可以了。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>原作者： </strong>木鱼精灵
+  </li>
+  <li class="post-copyright-link">
+      <strong>本文链接：</strong>
+      <a href="https://blog.muyu.org/mysay/157.html" title="Windows2K&#x2F;XP技巧">https://blog.muyu.org/mysay/157.html</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/zh-CN" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/mysay/156.html" rel="prev" title="食物禁忌表——收藏版">
+                  <i class="fa fa-angle-left"></i> 食物禁忌表——收藏版
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/mysay/158.html" rel="next" title="消除JBuilder光标定位不准的问题">
+                  消除JBuilder光标定位不准的问题 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">木鱼精灵</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
