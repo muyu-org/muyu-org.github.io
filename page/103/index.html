@@ -132,7 +132,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">1247</span>
+          <span class="site-state-item-count">1248</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
@@ -163,6 +163,84 @@
     </div>
 
     <div class="main-inner index posts-expand">
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/330.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="木鱼精灵">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="木鱼琐语">
+      <meta itemprop="description" content="用自然码的系统管理员">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 木鱼琐语">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mysay/330.html" class="post-title-link" itemprop="url">Discuz!安装步骤</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2005-05-11 16:02:16" itemprop="dateCreated datePublished" datetime="2005-05-11T16:02:16+08:00">2005-05-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/it/" itemprop="url" rel="index"><span itemprop="name">it</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <h1 id="Discuz-安装步骤"><a href="#Discuz-安装步骤" class="headerlink" title="Discuz!安装步骤"></a>Discuz!安装步骤</h1><p>一、IIS安装<br>添加或删除程序里面的添加或删除Windows组件。<br>Apache1.3.22安装<br>二、PHP环境搭建<br>PHP文件拷贝及配置<br>1、解开php-4.3.10-Win32.zip压缩包，放在D:\PHP下面<br>2、把D:\PHP下面的 php.ini-dist 文件复制到C:\WINDOWS目录下 并改名成php.ini，根据不同情况修改：<br>extension_dir &#x3D; “D:\php\extensions”<br>register_globals &#x3D; On<br>Windows Extensions<br>extension&#x3D;php_dbase.dll&#x2F;&#x2F;可选<br>extension&#x3D;php_gd2.dll &#x2F;&#x2F;这个是用来支持GD库的，一般需要，必选<br>extension&#x3D;php_ldap.dll &#x2F;&#x2F;可选<br>extension&#x3D;php_mbstring.dll &#x2F;&#x2F;这不选一般用PHPMYADMIN会出红色提示，故必选<br>找到session.save_path，把这一项改为 session.save_path &#x3D; d:\tmp<br>3、把D:\php\php4ts.dll 复制到 C:\windows\system32目录下<br>IIS配置<br>4、控制面版-&gt;管理工具-&gt;Internet服务管理器-&gt;点选“Web 服务扩展”-&gt;在右边窗口点击“添加一个新的 Web 服务扩展”-&gt;扩展名为 “PHP”-&gt;再点击“添加”-&gt;在出现的窗口里填上“d:\PHP\sapi\php4isapi.dll” 并确定 然后再点选 Web 服务扩展 PHP 并选择允许<br>5、在“网站属性”窗口上按 “主目录”标签 点“配置”按钮 在弹出的“映射”窗口中点取“添加”按钮，在弹出的“添加&#x2F;编辑应用程序扩展名映像”对话框中的“可执行文件”文本框中输入“d:\PHP\sapi\php4isapi.dll” “扩展名”文本框中输入“.php”（注意一定要有那个点） 并勾选 “检查文件是否存在”项。<br>6、“Web站点属性”窗口上点取“ISAPI筛选器”标签，点击“添加”按钮，在弹出的“筛选器属性”窗口的“筛选器名称”中输入“PHP” “可执行文件”中浏览选定“d:\PHP\sapi\php4isapi.dll” 然后确定。<br>Apache配置<br>有两种方式使 PHP 工作于 Windows 下的 Apache 1.3.x。<br>一种是 CGI 方式（php.exe）；另一种是使用 Apache 模块 DLL<br>不管哪种方式都需要停止 Apache，编辑 httpd.conf 来配置 Apache 以加入PHP支持。<br>值得在这里指出现在 Windows 下的 SAPI 模块更加稳定了，我们推荐使用模块方式，因为更加透明和安全。<br>CGI方式：<br>ScriptAlias &#x2F;php&#x2F; “c:&#x2F;php&#x2F;“<br>AddType application&#x2F;x-httpd-php .php .phtml<br>Action application&#x2F;x-httpd-php “&#x2F;php&#x2F;php.exe”<br>模块方式：<br>把 php4ts.dll 拷贝到 windows&#x2F;system（Windows 9x&#x2F;Me）或者 winnt&#x2F;system32（Windows NT&#x2F;2000）或者 windows&#x2F;system32（Windows XP）目录下，覆盖原来的文件。<br>然后在 Apache 配置文件 httpd.conf 中加入以下两行：<br>找到 LoadModule 指令的部分，在其列表的最后部分加上如下一行，<br>对 PHP 4：<br>LoadModule php4_module c:&#x2F;php&#x2F;sapi&#x2F;php4apache.dll ★★★★★<br>对 PHP 5：<br>LoadModule php5_module “c:&#x2F;php&#x2F;sapi&#x2F;php5apache.dll”<br>你可能发现在用 Windows Installer 安装了 Apache 之后需要为用 AddModule 指令定义 mod_php4.c。尤其是在定义了 ClearModuleList 指令时格外重要，向下滚动几行可以找到该指令。你将会看到 AddModule 项目的列表，在列表的最后加上这一行：<br>AddModule mod_php4.c ★★★★★<br>对于 PHP 5 则为：<br>AddModule mod_php5.c<br>搜索类似 # AddType allows you to tweak mime.types 的短语，你会找到一些 AddType 的项目，并且在列表的最后有这一行： AddType application&#x2F;x-httpd-php .php。你可以在这里选择任何想用 PHP 解析的后缀。.php 只是所建议的一个。甚至可以包括 .html，也可以加上 .php3 来向下兼容。<br>修改了配置文件之后记住重新启动 Apache，例如如果你的 Apache 是作为 Windows 的服务安装的，NET STOP APACHE 后面接上 NET START APACHE。或者用你通常使用的快捷方式。<br>有两种方式使用源程序语法彩色显示特色，但是取决于你的安装方法。如果你配置了 Apache 的 SAPI 模块方式使用 PHP，那么在 httpd.conf 中（和插入 AddType application&#x2F;x-httpd-php .php 是同一个位置）加入下面一行就可以使用本特色：AddType application&#x2F;x-httpd-php-source .phps。<br>如果你用 CGI 方式使用 PHP，那你需要用 show_source() 函数。建立一个 PHP 文件，加入以下代码：。用你想要显示源代码的文件名替换掉 original_php_script.php。<br>注: 在 Windows-Apache 组合中，所有路径中的反斜线例如 “c:\directory\file.ext” 都必须转换成斜线，如 “c:&#x2F;directory&#x2F;file.ext”。<br>PHP优化<br>下载后得到 ZendOptimizer-2.5.7-Windows-i386.exe ，直接双击安装即可，安装过程要你选择 Web Server 时，选择 IIS<br>三、MySQL安装<br>mysql-4.0.24-win，运行D:\mysql\bin\mysqld-nt.exe<br>修改密码。<br>格式：mysqladmin -u用户名 -p 旧密码 password 新密码<br>例如：mysqladmin -u root password 新的密码<br>注：因为开始时root没有密码，所以-p旧密码一项就可以省略了。<br>四、Discuz!安装<br>1、解压Discuz!_2.5F_SP1_gb.zip<br>2、上传 .&#x2F;upload 下的所有文件到服务器（其他目录不用上传）<br>3、★将服务器上 .&#x2F;templates, .&#x2F;attachments, .&#x2F;customavatar, .&#x2F;forumdata, .&#x2F;forumdata&#x2F;cache,.&#x2F;forumdata&#x2F;templates, .&#x2F;forumdata&#x2F;accesslogs 五个目录属性改为 777,否则无法继续安装或部分功能无法使用。<br>4、运行 install.php 根据提示安装程序,设置管理员账号。</p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
 
     
 
@@ -848,84 +926,6 @@
     
     <div class="post-body" itemprop="articleBody">
           <h1 id="让IE默认Google搜索"><a href="#让IE默认Google搜索" class="headerlink" title="让IE默认Google搜索"></a>让IE默认Google搜索</h1><p><a target="_blank" rel="noopener" href="http://www.google.com/google.reg/">http://www.google.com/google.reg\</a><br>把它导入注册表就可以了。<br><a target="_blank" rel="noopener" href="http://www.google.com/default.reg/">http://www.google.com/default.reg\</a><br>这个是还原的。<br>看看这个网址，在根下啊！绝对的体贴啊。</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/304.html">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="木鱼精灵">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="木鱼琐语">
-      <meta itemprop="description" content="用自然码的系统管理员">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | 木鱼琐语">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/mysay/304.html" class="post-title-link" itemprop="url">2005年司法考试复习方法</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2005-04-15 23:09:22" itemprop="dateCreated datePublished" datetime="2005-04-15T23:09:22+08:00">2005-04-15</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/repost/" itemprop="url" rel="index"><span itemprop="name">repost</span></a>
-        </span>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <h1 id="2005年司法考试复习方法"><a href="#2005年司法考试复习方法" class="headerlink" title="2005年司法考试复习方法"></a>2005年司法考试复习方法</h1><p>一、信 念<br>树立必胜的信念，相信自己一定能通过考试,这是复习应考的第一步。<br>司法考试的通过率很低，而且近年来越来越加强对法律的理论(通说)深度和综合运用能力的考查。从历年司法考试（律考）通过情况看，学法律的研究生的通过率并不比本科生占绝对优势，而非法律专业的考生通过率也相当高，说明具有法律基础的考生并不具有绝对的优势。<br>所以，不管是法科学生还是非法科学生，都要相信：机会面前人人都是平等的，要一步一个脚印地有针对性地复习，充满信心的备考。<br>二、重点分析法<br>在整个复习过程中，要时刻注意方法方面的探索。以下两种重点分析法，无论对法科还是非法科学生来说，都是十分重要的。<br>以法条为本，司法解释为重：司法解释解决的是具体法律运用中常见而疑难的问题，可操作性强，并且适合命题的素材。例如，《民法通则》作为我国民商事方面的基本大法，极其重要。<br>新法为重，考查内容紧扣热点问题：这是司法考试与以往律师资格考试的共同点：<br>①、热点问题一般是学术界、司法界比较关注的问题，例如证据问题是近年来大家研究的热点问题，司法考试考察有关证据内容的大大增加，作为最新研究成果的最高人民法院关于诉讼证据的若干规定，受到命题人的特别青睐。<br>②、新法具有很强的现实意义，不仅可以作为司法考试这种难度较大的职业考试，拉开考生分数档次的重要内容，也符合“与时俱进”的精神。<br>三、复习三步骤<br>1、通读教材并辅以适量的同步测试题：<br>教材的选择。“工欲善其事，必先利其器”，能否找到适合自己的指导书是通往成功的捷径。目前有二种比较规范的教材都符合考试要求并值得推荐：一种是基础型，法律出版社出版的“司法考试辅导用书”（共三册），其优点是对基本概念、基本理论的介绍比较详细，考生如果基础比较差，复习时间又比较宽裕的，可选择此“辅导用书”；另一种是应试型，《司法考试名师讲义》其由曾参加命题、多年从事司法考试研究和在一线司法考试辅导的专家、教授亲自编写的，应试性强、重点突出，对考试重点特别是难点、疑点深入阐述。<br>作好笔记：便于以后复习时合理分配精力，根据掌握程度不同分别标以不同记号如“三星”表示已理解并掌握，“二星”表示已理解但没掌握的，“一星”则是尚未理解与掌握的。做同步测试题：通读教材后做同步测试题的目的是，检验学习效果，及时调整学习方法，便于进一步理解和掌握这些知识点的运用，并带着问题进入下一阶段学习。<br>2、精读法条：<br>范围：司法考试主管部门建议考生阅读的一万多条法规中，从司法考试命题的规律分析：其中的50％基本不考，30％偶尔考，20％是经常考的（却占了考试的85％以上），那么考生在复习时对其中的50％可以不看，30％有时间去阅读一下，对20％法条必须多花时间予以精读。<br>方法：所谓精读法条而非阅读，指的是精读时应带着以下问题：<br>①、读法条“题眼”在哪里（即关键词）；<br>②、该法条的考点以及会有怎样的运用；<br>③、与相关法条的联系与区别。当然精读时带着这三个问题肯定是有难度的，需要一定的经验及分析能力，那么可借助比较权威的重点法条分析的辅导书，如中国**出版的《司法考试法条串讲》，这样就会事半功倍。<br>3、做3－5套模拟题冲刺：<br>真题测试：从近3年考试真题中选取1－2套做为模拟测试，因为“真题”所提供的出题样式的示范性和命题质量非一般模拟题可以比拟，其科学性和临场感远超一般的模拟题，最具实战性，也最有利于测试出考生的真实水平。适应考试气氛，锻炼做题速度：前三卷中，每卷100道题在三小时内作完，即1.8分钟处理一个小案例，注意1小时做1道题与1.8分钟做一道题是两个截然不同的概念。<br>（3） 通过做题可以查漏补缺，明确下一步的复习重点。<br>四、对每天复习过的知识，临睡前一定要浏览一遍，并在周末对每周复习的内容要翻一遍，最大限度地克服遗忘规律。<br>五、如果时间充足，可以将教材通读一遍，对于第一卷考察内容可以将相对重要的内容划出来或者做笔记，等到第二轮的复习阶段则只要读所划内容甚至只要背一背笔记内容即可。<br>六、制定的复习计划一定要细化到每天，其好处有二，一是知道自己每天要做些什么；二是从每天计划的落实找到成就感。</p>
 
       
     </div>

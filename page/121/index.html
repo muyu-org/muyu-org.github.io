@@ -132,7 +132,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">1247</span>
+          <span class="site-state-item-count">1248</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
@@ -163,6 +163,84 @@
     </div>
 
     <div class="main-inner index posts-expand">
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/62.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="木鱼精灵">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="木鱼琐语">
+      <meta itemprop="description" content="用自然码的系统管理员">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 木鱼琐语">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mysay/62.html" class="post-title-link" itemprop="url">如何在交换机上配置VLAN</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2004-02-11 08:16:59" itemprop="dateCreated datePublished" datetime="2004-02-11T08:16:59+08:00">2004-02-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/it/" itemprop="url" rel="index"><span itemprop="name">it</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <h1 id="如何在交换机上配置VLAN"><a href="#如何在交换机上配置VLAN" class="headerlink" title="如何在交换机上配置VLAN"></a>如何在交换机上配置VLAN</h1><p>我们知道，传统的局域网Ethernet 使用具有冲突检测的载波监听多路访问( CSMA &#x2F; CD )方法。在CSMA &#x2F; CD 网络中，节点可以在它们有数据需要发送的任何时候使用网络。在节点传输数据之前，它进行”监听”以了解网络是否很繁忙。如果不是，则节点开始传送数据。如果网络正在使用，则节点等待。如果两个节点进行监听，没有听到任何东西，而开始同时使用线路，则会出现冲突。在发送数据时，它如果使用广播地址，那么在此网段上的所有PC都将收到数据包，这样一来如果该网段PC众多，很容易引起广播风暴。而冲突和广播风暴是影响网络性能的重要因素。为 解 决这一问题，引入了虚拟局域网（VLAN的概念。<br>虚拟网络是在整个网络中通过网络交换设备建立的虚拟工作组。虚拟网在逻辑上等于OSI模型的第二层的广播域，与具体的物理网及地理位置无关。虚拟工作组可以包含不同位置的部门和工作组，不必在物理上重新配置任何端口，真正实现了网络用户与它们的物理位置无关。虚拟网技术把传统的广播域按需要分割成各个独立的子广播域，将广播限制在虚拟工作组中，由于广播域的缩小，网络中广播包消耗带宽所占的比例大大降低，网络的性能得到显著的提高。我们结合下面的图来看看讲下。图1所表示的是两层楼中的相同性质的部门划分到一个VLAN中，这样，会计的数据不会向市场的机器上广播，也不会和市场的机器发生数据冲突。所以VLAN有效的分割了冲突域和广播域。<br>我们可以在交换机的某个端口上定义VLAN ，所有连接到这个特定端口的终端都是虚拟网络的一部分，并且整个网络可以支持多个VLAN。VLAN通过建立网络防火墙使不必要的数据流量减至最少，隔离各个VLAN间的传输和可能出现的问题，使网络吞吐量大大增加，减少了网络延迟。在虚拟网络环境中，可以通过划分不同的虚拟网络来控制处于同一物理网段中的用户之间的通信。这样一来有效的实现了数据的保密工作，而且配置起来并不麻烦，网络管理员可以逻辑上重新配置网络，迅速、简单、有效地平衡负载流量，轻松自如地增加、删除和修改用户，而不必从物理上调整网络配置。既然VLAN有那么多的优点，我们为什么不了解它从而把VLAN技术应用到我们的现实网络管理中去呢。好的让我们通过实际的在Catalyst 1900交换机上来配置静态VLAN的例子来看看如何在交换机上配置VLAN。<br>图1 在Catalyst 1900 上的两个VLAN<br>设置好超级终端，连接上1900交换机后（可以参考《1900系列以太网交换机快速入门指南》或其他的CISCO参考资料），会出现如下的主配置界面：</p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
 
     
 
@@ -856,84 +934,6 @@
     
     <div class="post-body" itemprop="articleBody">
           <h1 id="jspSmartUpload上传下载全攻略"><a href="#jspSmartUpload上传下载全攻略" class="headerlink" title="jspSmartUpload上传下载全攻略"></a>jspSmartUpload上传下载全攻略</h1><p><a target="_blank" rel="noopener" href="http://www.tongyi.net/article/20031015/200310153755.shtml">http://www.tongyi.net/article/20031015/200310153755.shtml</a><br>一、安装篇<br>jspSmartUpload是由<a href="http://www.jspsmart.com网站开发的一个可免费使用的全功能的文件上传下载组件，适于嵌入执行上传下载操作的JSP文件中。该组件有以下几个特点：\">www.jspsmart.com网站开发的一个可免费使用的全功能的文件上传下载组件，适于嵌入执行上传下载操作的JSP文件中。该组件有以下几个特点：\</a><br>1、使用简单。在JSP文件中仅仅书写三五行JAVA代码就可以搞定文件的上传或下载，方便。<br>2、能全程控制上传。利用jspSmartUpload组件提供的对象及其操作方法，可以获得全部上传文件的信息（包括文件名，大小，类型，扩展名，文件数据等），方便存取。<br>3、能对上传的文件在大小、类型等方面做出限制。如此可以滤掉不符合要求的文件。<br>4、下载灵活。仅写两行代码，就能把Web服务器变成文件服务器。不管文件在Web服务器的目录下或在其它任何目录下，都可以利用jspSmartUpload进行下载。<br>5、能将文件上传到数据库中，也能将数据库中的数据下载下来。这种功能针对的是MYSQL数据库，因为不具有通用性，所以本文不准备举例介绍这种用法。<br>jspSmartUpload组件可以从<a target="_blank" rel="noopener" href="http://www.jspsmart.com网站上自由下载,压缩包的名字是jspsmartupload.zip.下载后,用winzip或winrar将其解压到tomcat的webapps目录下(本文以tomcat服务器为例进行介绍).解压后,将webapps/jspsmartupload%E7%9B%AE%E5%BD%95%E4%B8%8B%E7%9A%84%E5%AD%90%E7%9B%AE%E5%BD%95Web-inf%E5%90%8D%E5%AD%97%E6%94%B9%E4%B8%BA%E5%85%A8%E5%A4%A7%E5%86%99%E7%9A%84WEB-INF%EF%BC%8C%E8%BF%99%E6%A0%B7%E4%B8%80%E6%94%B9jspSmartUpload%E7%B1%BB%E6%89%8D%E8%83%BD%E4%BD%BF%E7%94%A8%E3%80%82%E5%9B%A0%E4%B8%BATomcat%E5%AF%B9%E6%96%87%E4%BB%B6%E5%90%8D%E5%A4%A7%E5%B0%8F%E5%86%99%E6%95%8F%E6%84%9F%EF%BC%8C%E5%AE%83%E8%A6%81%E6%B1%82Web%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F%E7%9B%B8%E5%85%B3%E7%9A%84%E7%B1%BB%E6%89%80%E5%9C%A8%E7%9B%AE%E5%BD%95%E4%B8%BAWEB-INF%EF%BC%8C%E4%B8%94%E5%BF%85%E9%A1%BB%E6%98%AF%E5%A4%A7%E5%86%99%E3%80%82%E6%8E%A5%E7%9D%80%E9%87%8D%E6%96%B0%E5%90%AF%E5%8A%A8Tomcat%EF%BC%8C%E8%BF%99%E6%A0%B7%E5%B0%B1%E5%8F%AF%E4%BB%A5%E5%9C%A8JSP%E6%96%87%E4%BB%B6%E4%B8%AD%E4%BD%BF%E7%94%A8jspSmartUpload%E7%BB%84%E4%BB%B6%E4%BA%86%E3%80%82/">www.jspsmart.com网站上自由下载，压缩包的名字是jspSmartUpload.zip。下载后，用WinZip或WinRAR将其解压到Tomcat的webapps目录下（本文以Tomcat服务器为例进行介绍）。解压后，将webapps/jspsmartupload目录下的子目录Web-inf名字改为全大写的WEB-INF，这样一改jspSmartUpload类才能使用。因为Tomcat对文件名大小写敏感，它要求Web应用程序相关的类所在目录为WEB-INF，且必须是大写。接着重新启动Tomcat，这样就可以在JSP文件中使用jspSmartUpload组件了。\</a><br>注意，按上述方法安装后，只有webapps&#x2F;jspsmartupload目录下的程序可以使用jspSmartUpload组件，如果想让Tomcat服务器的所有Web应用程序都能用它，必须做如下工作：<br>1．进入命令行状态，将目录切换到Tomcat的webapps&#x2F;jspsmartupload&#x2F;WEB-INF目录下。<br>2．运行JAR打包命令：jar cvf jspSmartUpload.jar com<br>（也可以打开资源管理器，切换到当前目录，用WinZip将com目录下的所有文件压缩成jspSmartUpload.zip，然后将jspSmartUpload.zip换名为jspSmartUpload.jar文件即可。）<br>3．将jspSmartUpload.jar拷贝到Tomcat的shared&#x2F;lib目录下。<br>……</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/46.html">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="木鱼精灵">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="木鱼琐语">
-      <meta itemprop="description" content="用自然码的系统管理员">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | 木鱼琐语">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/mysay/46.html" class="post-title-link" itemprop="url">关于Java的几本书籍</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2004-02-03 21:49:04" itemprop="dateCreated datePublished" datetime="2004-02-03T21:49:04+08:00">2004-02-03</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/it/" itemprop="url" rel="index"><span itemprop="name">it</span></a>
-        </span>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <h1 id="关于Java的几本书籍"><a href="#关于Java的几本书籍" class="headerlink" title="关于Java的几本书籍"></a>关于Java的几本书籍</h1><p>Java语言参考和原理：<br>Java编程思想（第2版）<br><a target="_blank" rel="noopener" href="http://www.china-pub.com/computers/common/info.asp?id=7241%5C">http://www.china-pub.com/computers/common/info.asp?id=7241\</a><br>《程序员》书评：<br>经典，但不适合初学者。<br>《Effective Java中文版》<br><a target="_blank" rel="noopener" href="http://www.china-pub.com/computers/common/info.asp?id=8645%5C">http://www.china-pub.com/computers/common/info.asp?id=8645\</a><br>《程序员》书评：<br>经典，但不系统，57条最佳实践。<br>PS:英文版免费开放，中文版也可以免费下载，下载地址：<br><a target="_blank" rel="noopener" href="http://www.wgqqh.com/shhgs/tij.html/">http://www.wgqqh.com/shhgs/tij.html\</a><br>《Java 2核心技术（第6版） 卷I：基础知识》<br><a target="_blank" rel="noopener" href="http://www.china-pub.com/computers/common/info.asp?id=14354%5C">http://www.china-pub.com/computers/common/info.asp?id=14354\</a><br>《程序员》书评：<br>Sun Java团队编写，权威、系统、严谨，但有些呆滞，有课本味道。<br><a target="_blank" rel="noopener" href="http://www.china-pub.com/computers/bookreview/review/bookreview.05335.htm/">http://www.china-pub.com/computers/bookreview/review/bookreview.05335.htm\</a><br><a target="_blank" rel="noopener" href="http://www.china-pub.com/computers/bookreview/review/bookreview.08707.htm/">http://www.china-pub.com/computers/bookreview/review/bookreview.08707.htm\</a><br>《Java编程语言（第三版 影印版）》<br><a target="_blank" rel="noopener" href="http://www.china-pub.com/computers/common/info.asp?id=12303%5C">http://www.china-pub.com/computers/common/info.asp?id=12303\</a><br>J2EE架构：<br>《JSP设计》<br><a target="_blank" rel="noopener" href="http://www.china-pub.com/computers/common/info.asp?id=5400%5C">http://www.china-pub.com/computers/common/info.asp?id=5400\</a><br>《J2EE应用与BEA WebLogic Server》<br><a target="_blank" rel="noopener" href="http://www.china-pub.com/computers/common/info.asp?id=6069%5C">http://www.china-pub.com/computers/common/info.asp?id=6069\</a><br>《Servlet与JSP核心技术》<br><a target="_blank" rel="noopener" href="http://www.china-pub.com/computers/common/info.asp?id=4052%5C">http://www.china-pub.com/computers/common/info.asp?id=4052\</a><br><a target="_blank" rel="noopener" href="http://www.huachu.com.cn/itbook/itbookinfo.asp?lbbh=BB07682823%5C">http://www.huachu.com.cn/itbook/itbookinfo.asp?lbbh=BB07682823\</a><br><a target="_blank" rel="noopener" href="http://www.huachu.com.cn/itbook/itbookinfo.asp?lbbh=BB07705070%5C">http://www.huachu.com.cn/itbook/itbookinfo.asp?lbbh=BB07705070\</a><br><a target="_blank" rel="noopener" href="http://www.huachu.com.cn/itbook/itbookinfo.asp?lbbh=BB07698751%5C">http://www.huachu.com.cn/itbook/itbookinfo.asp?lbbh=BB07698751\</a><br><a target="_blank" rel="noopener" href="http://www.huachu.com.cn/itbook/itbookinfo.asp?lbbh=BB07686511%5C">http://www.huachu.com.cn/itbook/itbookinfo.asp?lbbh=BB07686511\</a><br><a target="_blank" rel="noopener" href="http://www.huachu.com.cn/itbook/itbookinfo.asp?lbbh=BR02684292%5C">http://www.huachu.com.cn/itbook/itbookinfo.asp?lbbh=BR02684292\</a><br><a target="_blank" rel="noopener" href="http://www.huachu.com.cn/itbook/itbookinfo.asp?lbbh=BB07679233%5C">http://www.huachu.com.cn/itbook/itbookinfo.asp?lbbh=BB07679233\</a><br><a target="_blank" rel="noopener" href="http://www.huachu.com.cn/itbook/itbookinfo.asp?lbbh=BB07620876">http://www.huachu.com.cn/itbook/itbookinfo.asp?lbbh=BB07620876</a></p>
 
       
     </div>
