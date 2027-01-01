@@ -5,5 +5,7 @@
       "destination": "/mysay/:id",
       "statusCode": 301
     }
+    
   ]
+  
 }
