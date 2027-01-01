@@ -132,7 +132,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">1248</span>
+          <span class="site-state-item-count">1263</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
@@ -172,7 +172,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/330.html">
+    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/342.html">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -190,7 +190,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/mysay/330.html" class="post-title-link" itemprop="url">Discuz!安装步骤</a>
+          <a href="/mysay/342.html" class="post-title-link" itemprop="url">“殃民病毒”，杀毒厂商的相互攻讦？</a>
         </h2>
 
         <div class="post-meta-container">
@@ -201,163 +201,7 @@
       </span>
       <span class="post-meta-item-text">发表于</span>
 
-      <time title="创建时间：2005-05-11 16:02:16" itemprop="dateCreated datePublished" datetime="2005-05-11T16:02:16+08:00">2005-05-11</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/it/" itemprop="url" rel="index"><span itemprop="name">it</span></a>
-        </span>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <h1 id="Discuz-安装步骤"><a href="#Discuz-安装步骤" class="headerlink" title="Discuz!安装步骤"></a>Discuz!安装步骤</h1><p>一、IIS安装<br>添加或删除程序里面的添加或删除Windows组件。<br>Apache1.3.22安装<br>二、PHP环境搭建<br>PHP文件拷贝及配置<br>1、解开php-4.3.10-Win32.zip压缩包，放在D:\PHP下面<br>2、把D:\PHP下面的 php.ini-dist 文件复制到C:\WINDOWS目录下 并改名成php.ini，根据不同情况修改：<br>extension_dir &#x3D; “D:\php\extensions”<br>register_globals &#x3D; On<br>Windows Extensions<br>extension&#x3D;php_dbase.dll&#x2F;&#x2F;可选<br>extension&#x3D;php_gd2.dll &#x2F;&#x2F;这个是用来支持GD库的，一般需要，必选<br>extension&#x3D;php_ldap.dll &#x2F;&#x2F;可选<br>extension&#x3D;php_mbstring.dll &#x2F;&#x2F;这不选一般用PHPMYADMIN会出红色提示，故必选<br>找到session.save_path，把这一项改为 session.save_path &#x3D; d:\tmp<br>3、把D:\php\php4ts.dll 复制到 C:\windows\system32目录下<br>IIS配置<br>4、控制面版-&gt;管理工具-&gt;Internet服务管理器-&gt;点选“Web 服务扩展”-&gt;在右边窗口点击“添加一个新的 Web 服务扩展”-&gt;扩展名为 “PHP”-&gt;再点击“添加”-&gt;在出现的窗口里填上“d:\PHP\sapi\php4isapi.dll” 并确定 然后再点选 Web 服务扩展 PHP 并选择允许<br>5、在“网站属性”窗口上按 “主目录”标签 点“配置”按钮 在弹出的“映射”窗口中点取“添加”按钮，在弹出的“添加&#x2F;编辑应用程序扩展名映像”对话框中的“可执行文件”文本框中输入“d:\PHP\sapi\php4isapi.dll” “扩展名”文本框中输入“.php”（注意一定要有那个点） 并勾选 “检查文件是否存在”项。<br>6、“Web站点属性”窗口上点取“ISAPI筛选器”标签，点击“添加”按钮，在弹出的“筛选器属性”窗口的“筛选器名称”中输入“PHP” “可执行文件”中浏览选定“d:\PHP\sapi\php4isapi.dll” 然后确定。<br>Apache配置<br>有两种方式使 PHP 工作于 Windows 下的 Apache 1.3.x。<br>一种是 CGI 方式（php.exe）；另一种是使用 Apache 模块 DLL<br>不管哪种方式都需要停止 Apache，编辑 httpd.conf 来配置 Apache 以加入PHP支持。<br>值得在这里指出现在 Windows 下的 SAPI 模块更加稳定了，我们推荐使用模块方式，因为更加透明和安全。<br>CGI方式：<br>ScriptAlias &#x2F;php&#x2F; “c:&#x2F;php&#x2F;“<br>AddType application&#x2F;x-httpd-php .php .phtml<br>Action application&#x2F;x-httpd-php “&#x2F;php&#x2F;php.exe”<br>模块方式：<br>把 php4ts.dll 拷贝到 windows&#x2F;system（Windows 9x&#x2F;Me）或者 winnt&#x2F;system32（Windows NT&#x2F;2000）或者 windows&#x2F;system32（Windows XP）目录下，覆盖原来的文件。<br>然后在 Apache 配置文件 httpd.conf 中加入以下两行：<br>找到 LoadModule 指令的部分，在其列表的最后部分加上如下一行，<br>对 PHP 4：<br>LoadModule php4_module c:&#x2F;php&#x2F;sapi&#x2F;php4apache.dll ★★★★★<br>对 PHP 5：<br>LoadModule php5_module “c:&#x2F;php&#x2F;sapi&#x2F;php5apache.dll”<br>你可能发现在用 Windows Installer 安装了 Apache 之后需要为用 AddModule 指令定义 mod_php4.c。尤其是在定义了 ClearModuleList 指令时格外重要，向下滚动几行可以找到该指令。你将会看到 AddModule 项目的列表，在列表的最后加上这一行：<br>AddModule mod_php4.c ★★★★★<br>对于 PHP 5 则为：<br>AddModule mod_php5.c<br>搜索类似 # AddType allows you to tweak mime.types 的短语，你会找到一些 AddType 的项目，并且在列表的最后有这一行： AddType application&#x2F;x-httpd-php .php。你可以在这里选择任何想用 PHP 解析的后缀。.php 只是所建议的一个。甚至可以包括 .html，也可以加上 .php3 来向下兼容。<br>修改了配置文件之后记住重新启动 Apache，例如如果你的 Apache 是作为 Windows 的服务安装的，NET STOP APACHE 后面接上 NET START APACHE。或者用你通常使用的快捷方式。<br>有两种方式使用源程序语法彩色显示特色，但是取决于你的安装方法。如果你配置了 Apache 的 SAPI 模块方式使用 PHP，那么在 httpd.conf 中（和插入 AddType application&#x2F;x-httpd-php .php 是同一个位置）加入下面一行就可以使用本特色：AddType application&#x2F;x-httpd-php-source .phps。<br>如果你用 CGI 方式使用 PHP，那你需要用 show_source() 函数。建立一个 PHP 文件，加入以下代码：。用你想要显示源代码的文件名替换掉 original_php_script.php。<br>注: 在 Windows-Apache 组合中，所有路径中的反斜线例如 “c:\directory\file.ext” 都必须转换成斜线，如 “c:&#x2F;directory&#x2F;file.ext”。<br>PHP优化<br>下载后得到 ZendOptimizer-2.5.7-Windows-i386.exe ，直接双击安装即可，安装过程要你选择 Web Server 时，选择 IIS<br>三、MySQL安装<br>mysql-4.0.24-win，运行D:\mysql\bin\mysqld-nt.exe<br>修改密码。<br>格式：mysqladmin -u用户名 -p 旧密码 password 新密码<br>例如：mysqladmin -u root password 新的密码<br>注：因为开始时root没有密码，所以-p旧密码一项就可以省略了。<br>四、Discuz!安装<br>1、解压Discuz!_2.5F_SP1_gb.zip<br>2、上传 .&#x2F;upload 下的所有文件到服务器（其他目录不用上传）<br>3、★将服务器上 .&#x2F;templates, .&#x2F;attachments, .&#x2F;customavatar, .&#x2F;forumdata, .&#x2F;forumdata&#x2F;cache,.&#x2F;forumdata&#x2F;templates, .&#x2F;forumdata&#x2F;accesslogs 五个目录属性改为 777,否则无法继续安装或部分功能无法使用。<br>4、运行 install.php 根据提示安装程序,设置管理员账号。</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/329.html">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="木鱼精灵">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="木鱼琐语">
-      <meta itemprop="description" content="用自然码的系统管理员">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | 木鱼琐语">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/mysay/329.html" class="post-title-link" itemprop="url">Adobe收购Macromedia！</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2005-05-10 02:16:22" itemprop="dateCreated datePublished" datetime="2005-05-10T02:16:22+08:00">2005-05-10</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/it/" itemprop="url" rel="index"><span itemprop="name">it</span></a>
-        </span>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <h1 id="Adobe收购Macromedia！"><a href="#Adobe收购Macromedia！" class="headerlink" title="Adobe收购Macromedia！"></a>Adobe收购Macromedia！</h1><p>太震憾了。不知道Photoshop和FireWork会不会整合？我就不用在机器里装两个软件了。想起9号《计算机世界》的一篇文章《笑话专利》：<br>Adobe控告Micromedia侵权，法院判赔282万美元，8天后，Miceomedia反诉Adobe侵权，法院判赔490万美元。<br>并购案：<br>Oracle收购PeopleSoft&amp;Retek<br>Symantec收购Veritas<br>CA收购Concord Communications<br>Microsoft收购Sybari（安全）&amp;Groove（协同）<br>IBM收购Ascential<br>PS:网龄六岁生日。1999年5月8日，中国驻南联盟大使馆被轰炸，5月10日，生平第一次上网（当然，和这次事件有关）</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/328.html">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="木鱼精灵">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="木鱼琐语">
-      <meta itemprop="description" content="用自然码的系统管理员">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | 木鱼琐语">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/mysay/328.html" class="post-title-link" itemprop="url">倒腾了一晚上</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2005-05-09 02:13:18" itemprop="dateCreated datePublished" datetime="2005-05-09T02:13:18+08:00">2005-05-09</time>
+      <time title="创建时间：2005-05-23 16:19:00" itemprop="dateCreated datePublished" datetime="2005-05-23T16:19:00+08:00">2005-05-23</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -379,7 +223,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <h1 id="倒腾了一晚上"><a href="#倒腾了一晚上" class="headerlink" title="倒腾了一晚上"></a>倒腾了一晚上</h1><p>总算把那四台IBM服务器理顺了一点。</p>
+          <h1 id="“殃民病毒”，杀毒厂商的相互攻讦？"><a href="#“殃民病毒”，杀毒厂商的相互攻讦？" class="headerlink" title="“殃民病毒”，杀毒厂商的相互攻讦？"></a>“殃民病毒”，杀毒厂商的相互攻讦？</h1><p>看见“殃民病毒”的出现，心底又重新浮现当初杀毒软件厂商因为价格或者因为什么相互攻讦？难道上升到了伤害计算机用户的利益的角度？</p>
 
       
     </div>
@@ -406,7 +250,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/327.html">
+    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/341.html">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -424,7 +268,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/mysay/327.html" class="post-title-link" itemprop="url">这么快，一年就过去了</a>
+          <a href="/mysay/341.html" class="post-title-link" itemprop="url">推荐一个免费域名解析服务网站</a>
         </h2>
 
         <div class="post-meta-container">
@@ -435,7 +279,85 @@
       </span>
       <span class="post-meta-item-text">发表于</span>
 
-      <time title="创建时间：2005-05-08 02:11:53" itemprop="dateCreated datePublished" datetime="2005-05-08T02:11:53+08:00">2005-05-08</time>
+      <time title="创建时间：2005-05-22 19:58:35" itemprop="dateCreated datePublished" datetime="2005-05-22T19:58:35+08:00">2005-05-22</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/domain/" itemprop="url" rel="index"><span itemprop="name">domain</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <h1 id="推荐一个免费域名解析服务网站"><a href="#推荐一个免费域名解析服务网站" class="headerlink" title="推荐一个免费域名解析服务网站"></a>推荐一个免费域名解析服务网站</h1><p>hn.org（Hammernode）<br>目前的服务是：<br>25条记录数（包括A记录、CNAME记录、NS记录、MX记录），可惜没有URL转发。<br>支持泛域名解析。<br>支持动态域名解析！<br>特点：<br>界面简单（甚至可以说是简陋，第一次看见它我还以为是临时的网站呢，就这样子，真的是几十年不变呀），不过我喜欢，我喜欢稳定的服务，界面其次。<br>相关信息：<br>姓名：Gregory F. Keefe<br>街道：1410 Ashland Street<br>城市：Greensburg<br>州：PA<br>国家：US<br>电话：+1.7243964200<br>邮件：<a href="mailto:&#107;&#x65;&#x65;&#102;&#x65;&#x67;&#64;&#x6b;&#x65;&#x65;&#102;&#101;&#x67;&#46;&#x63;&#x6f;&#109;">keefeg@keefeg.com</a><br>持有域名：<br>keefeg.com：自己的姓名<br>ziply.com：分类广告？<br>hn.org：动态域名服务<br>world-clock.org：世界时钟？</p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/339.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="木鱼精灵">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="木鱼琐语">
+      <meta itemprop="description" content="用自然码的系统管理员">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 木鱼琐语">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mysay/339.html" class="post-title-link" itemprop="url">关于FireFox</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2005-05-20 00:21:21" itemprop="dateCreated datePublished" datetime="2005-05-20T00:21:21+08:00">2005-05-20</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -457,7 +379,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <h1 id="这么快，一年就过去了"><a href="#这么快，一年就过去了" class="headerlink" title="这么快，一年就过去了"></a>这么快，一年就过去了</h1><p>去年近日此门中，<br>人面玫瑰相映红。<br>人面携手上班去，<br>玫瑰依旧笑东风。</p>
+          <h1 id="关于FireFox"><a href="#关于FireFox" class="headerlink" title="关于FireFox"></a>关于FireFox</h1><p>虽然我现在还不能直接使用Linux来处理日常工作、学习、娱乐，但是至少，我现在可以使用FireFox来取代IE，特别是使用安装了插件的FF（比如TabBrowser Extensions），上网感觉是如虎添翼。<br>每位用户应该做到的是什么？向非标准挑战。我们知道，很多时候，FF不能正常访问的网页，其实并非是FF的错，而是页面的错。IE统治世界太久，让人忘记了还有W3C，忘记了标准，只记得微软，只记得IE。<br>所以当我们遇到FF不能正常显示的页面的时候，应该多向所有者反映，因为，浏览器的世界，不只IE一家。</p>
 
       
     </div>
@@ -484,7 +406,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/326.html">
+    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/338.html">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -502,7 +424,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/mysay/326.html" class="post-title-link" itemprop="url">Skype</a>
+          <a href="/mysay/338.html" class="post-title-link" itemprop="url">关于TWiKi</a>
         </h2>
 
         <div class="post-meta-container">
@@ -513,7 +435,7 @@
       </span>
       <span class="post-meta-item-text">发表于</span>
 
-      <time title="创建时间：2005-05-07 23:01:51" itemprop="dateCreated datePublished" datetime="2005-05-07T23:01:51+08:00">2005-05-07</time>
+      <time title="创建时间：2005-05-19 11:00:36" itemprop="dateCreated datePublished" datetime="2005-05-19T11:00:36+08:00">2005-05-19</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -535,7 +457,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <h1 id="Skype"><a href="#Skype" class="headerlink" title="Skype"></a>Skype</h1><p>第一次看见这个名字应该是在Tom网站吧，许久没到Tom论坛逛，进去一看，居然还有一个skype的专版。后来，这个词经常在我面前晃。今天索性下载了一个试用一下。<br>它的语音聊天功能应该不是特色，最以前V2做的不错，后来QQ的语音功能也得到了增强（顺便说一句，还看见了腾讯的原罪，说是为了对抗Tom-Skype，腾讯无耻的……），还是有些功能不好。<br>值得关注的是PC-Phone的功能，中国应该还是不太允许网络电话落地，所以感觉所有的PC-Phone都面临困境。其实，Skype的PC-Phone功能也不是最好或者最先进的。查了一下资费，如果是打国内，每分钟大概是0.22元，比不打折的IP卡便宜一些。因为这个PC-Phone和呼叫者位置无关，只于被呼叫者位置有关，所以这点它和国内通信公司私下开设的一些PC-Phone服务无法竞争。比如我以前买的网通的某种IP电话卡（可在网络上呼叫座机），每分钟7分钱。</p>
+          <h1 id="关于TWiKi"><a href="#关于TWiKi" class="headerlink" title="关于TWiKi"></a>关于TWiKi</h1><p>在计算机世界再次看见了TWiKi的消息，尝试重新链接了TWiKi.org，结果可以访问了！～看来上次Blog里面说的TWiKi.org不能访问已经成为历史了。<br>关于历史，今天看中国历史博物馆，从故纸堆里找了些资料：<br>中国历史博物馆<br><a target="_blank" rel="noopener" href="http://www.infomall.cn/">http://www.infomall.cn\</a><br>净月坛的九个历史瞬间：<br><a target="_blank" rel="noopener" href="http://www.infomall.cn/cgi-bin/mallgate/20020118/http://bbs.ciom.edu.cn/">2002年01月18日</a><a target="_blank" rel="noopener" href="http://www.infomall.cn/cgi-bin/m">http://www.infomall.cn/cgi-bin/m</a> … :&#x2F;&#x2F;bbs.ciom.edu.cn&#x2F;<br><a target="_blank" rel="noopener" href="http://www.infomall.cn/cgi-bin/mallgate/20020617/http://bbs.ciom.edu.cn/">2002年06月17日</a><br><a target="_blank" rel="noopener" href="http://www.infomall.cn/cgi-bin/m">http://www.infomall.cn/cgi-bin/m</a> … :&#x2F;&#x2F;bbs.ciom.edu.cn&#x2F;<br><a target="_blank" rel="noopener" href="http://www.infomall.cn/cgi-bin/mallgate/20020617/http://bbs.cust.edu.cn/">2002年06月17日</a>：<br><a target="_blank" rel="noopener" href="http://www.infomall.cn/cgi-bin/m">http://www.infomall.cn/cgi-bin/m</a> … :&#x2F;&#x2F;bbs.cust.edu.cn&#x2F;<br><a target="_blank" rel="noopener" href="http://www.infomall.cn/cgi-bin/mallgate/20020726/http://bbs.ciom.edu.cn/">2002年07月26日</a><a target="_blank" rel="noopener" href="http://www.infomall.cn/cgi-bin/m">http://www.infomall.cn/cgi-bin/m</a> … :&#x2F;&#x2F;bbs.ciom.edu.cn&#x2F;<br><a target="_blank" rel="noopener" href="http://www.infomall.cn/cgi-bin/mallgate/20020920/http://bbs.cust.edu.cn/">2002年09月20日</a><a target="_blank" rel="noopener" href="http://www.infomall.cn/cgi-bin/m">http://www.infomall.cn/cgi-bin/m</a> … :&#x2F;&#x2F;bbs.cust.edu.cn&#x2F;<br><a target="_blank" rel="noopener" href="http://www.infomall.cn/cgi-bin/mallgate/20021007/http://bbs.cust.edu.cn/">2002年10月07日</a><br><a target="_blank" rel="noopener" href="http://www.infomall.cn/cgi-bin/m">http://www.infomall.cn/cgi-bin/m</a> … :&#x2F;&#x2F;bbs.cust.edu.cn&#x2F;<br><a target="_blank" rel="noopener" href="http://www.infomall.cn/cgi-bin/mallgate/20021015/http://bbs.ciom.edu.cn/">2002年10月15日</a><a target="_blank" rel="noopener" href="http://www.infomall.cn/cgi-bin/m">http://www.infomall.cn/cgi-bin/m</a> … :&#x2F;&#x2F;bbs.ciom.edu.cn&#x2F;<br><a target="_blank" rel="noopener" href="http://www.infomall.cn/cgi-bin/mallgate/20021015/http://bbs.cust.edu.cn/">2002年10月15日</a><a target="_blank" rel="noopener" href="http://www.infomall.cn/cgi-bin/m">http://www.infomall.cn/cgi-bin/m</a> … :&#x2F;&#x2F;bbs.cust.edu.cn&#x2F;<br><a target="_blank" rel="noopener" href="http://www.infomall.cn/cgi-bin/mallgate/20030905/http://bbs.cust.edu.cn/">2003年09月05日</a><a target="_blank" rel="noopener" href="http://www.infomall.cn/cgi-bin/m">http://www.infomall.cn/cgi-bin/m</a> … :&#x2F;&#x2F;bbs.cust.edu.cn&#x2F;</p>
 
       
     </div>
@@ -562,7 +484,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/319.html">
+    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/337.html">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -580,7 +502,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/mysay/319.html" class="post-title-link" itemprop="url">宁静的喧嚣</a>
+          <a href="/mysay/337.html" class="post-title-link" itemprop="url">《计算机世界》2005年5月16日文摘</a>
         </h2>
 
         <div class="post-meta-container">
@@ -591,85 +513,7 @@
       </span>
       <span class="post-meta-item-text">发表于</span>
 
-      <time title="创建时间：2005-04-30 03:42:23" itemprop="dateCreated datePublished" datetime="2005-04-30T03:42:23+08:00">2005-04-30</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/mysay/" itemprop="url" rel="index"><span itemprop="name">mysay</span></a>
-        </span>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <h1 id="宁静的喧嚣"><a href="#宁静的喧嚣" class="headerlink" title="宁静的喧嚣"></a>宁静的喧嚣</h1><p>也许是因为明天是五一大假，大家都愿意熬着，四周都很宁静了，楼下却总是传来阵阵的呼朋唤友的声音。<br>或许该总结些什么了，五一是比较特殊的日子吧。当初就是五一前夕注册了我的付费的第一个域名263bbs.net（注册的第一个域名自然是muyu.org）。当时注册的原因很简单，因为那时候还在263的BBS（海云天）混着，自然对这个域名珍爱有加。后来变故了，变卖了，重作了……终于明白，原来商业运作是这样的无情，根本无法承载始建之初的那种单纯，就在这样的动荡中，很多原生的优秀版主流失了。<br>关于海云天的其他，不想再多说什么了，毕竟是一个伤痛的过往。再后来就是把这个域名作为净月坛流浪版的域名。可以说，它不辱使命，完成了它的历史责任。<br>只是现在，却无法再对这个域名更多的关注了，有时候甚至会忘记自己还拥有这么一个域名。还有一年，它就该静静的消失在无垠的网络空间中……</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/318.html">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="木鱼精灵">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="木鱼琐语">
-      <meta itemprop="description" content="用自然码的系统管理员">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | 木鱼琐语">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/mysay/318.html" class="post-title-link" itemprop="url">2005年国家司法考试报名方式和时间已确定</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2005-04-29 23:58:01" itemprop="dateCreated datePublished" datetime="2005-04-29T23:58:01+08:00">2005-04-29</time>
+      <time title="创建时间：2005-05-18 10:57:21" itemprop="dateCreated datePublished" datetime="2005-05-18T10:57:21+08:00">2005-05-18</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -691,7 +535,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <h1 id="2005年国家司法考试报名方式和时间已确定"><a href="#2005年国家司法考试报名方式和时间已确定" class="headerlink" title="2005年国家司法考试报名方式和时间已确定"></a>2005年国家司法考试报名方式和时间已确定</h1><p>据华夏时报报道，司法部近期确定了2005年国家司法考试的报名方式和报名时间。报名方式分为网上预报名和现场报名。<br>网上预报名时间为6月份，报名人员可上司法部网站预报名。现场报名时间为7月，已在网上预报名的人员须在上述时间内到户籍所在市(地)司法行政机关指定的报名点进行确认，不实行网上预报名地区的报名人员应在上述时间内，由本人到户籍所在市(地)司法行政机关指定的报名点现场报名。<br>在户籍所在地以外工作、学习(进修)一年以上的人员，可在工作、学习(进修)地报名。出差、探亲等情形不得异地报名。备考秘笈：司法部修订《2005年国家司法考试大纲》，该大纲将详列2005年国家司法考试的考试说明，包括试题类型、试卷结构、科目分布、样题示例以及各科目的考试范围等，考生备考可以此为主。<br>外一则：2005年国家司法考试大纲新变化<br>4月中旬，《2005年国家司法考试大纲》出版发行，比去年提前了约40天，这对应试人员备考复习比较有利。<br>与去年的考纲相比(下称旧考纲)，今年考试大纲的变化分为考试说明中的变 化和各科目考试要点与范围上的变化两部分。考试说明中的变化体现在两个方面。一是，试卷四把旧考纲中的“分析简答题”拆分为“简析题”和“分析题”两种题型，<br>并分别作了示例。二者的区别在于各自的答题要求不同，简析题要求应试人员按照试题提问回答问题，分析题则要求应试人员根据案情，做出全面分析，并说明理由。简析题因为案情后面有具体的“提问”，考生可以条分缕析，按图索骥，而分析题由于没有可供参照的“提问”提示，则要靠考生自己归纳总结，挖掘答题要点。相对来说，分析题要更难一些；二是，在“论述题”题型中，答题字数由旧考纲要求的800-1000字改为不少于500字。虽然答题字数有下限没有上限，但考生作答时，也要根据时间和对试题材料的把握程度，尽量做到言简意赅。<br>法理学科目主要是增加了一节的内容，即“法与社会的一般理论”，包括3个考点，此外还新增了《立法法》与当代中国立法的发展、依法执政与政治文明两个考点。“依法执政与政治文明”是今年法理学科目中的热门考点，考生应着重把握依法执政与政治文明的各自含义。<br>宪法科目变化不大，需要注意的是，3月14日第十届全国人大三次会议通过的《反分裂国家法》，使得“特别行政区制度”的内容成为今年宪法科目的考查热点。<br>经济法科目，新增了一节的内容，即“证券投资基金法律制度”，共4个考点，该部分内容主要体现在2003年10月28日通过的《证券投资基金法》相关条款中。继“审计风暴”之后，今年“环保风暴”也在全国掀起，环境保护法将成为经济法科目中的热点。<br>国际经济法科目的主要考点变动情况是，把上一年考纲中“世界贸易组织”一章的名称改为“世界贸易组织与中国”，将两节内容扩充删改为五节内容。增加了“中国在世界贸易组织中的权利义务”一节内容，共6个考点。在“中国的贸易救济措施”一节中，增加了2个考点。<br>刑法科目的变化，一是增加了一节内容，即“共同犯罪的特殊问题”，共3个考点；二是增加了两个罪名，即持有、运输、出售、购买、提供伪造的信用卡、非法持有、骗领信用卡罪与过失损坏武器装备、军事设施、军事通信罪。<br>刑事诉讼法科目在今年的考纲中变化最大，章、节、考点都有相当大的变动。增加“未成年人刑事案件诉讼程序”一章，共三节13个考点；增加“涉外刑事诉讼程序与司法协助制度”一章，共三节10个考点；把去年的“法律援助的概念”考点扩充为“法律援助制度”一节，共6个考点；增加“刑事诉讼的基本理念”一节，共3个考点；增加“侦查监督”一节，共3个考点；增加“刑事审判的模式”一节，共4个考点。<br>民法科目新增两节内容，一节是“地役权”，共4个考点；另一节是“居住权”，共4个考点。“特殊侵权行为”一节中，增加了4个考点。</p>
+          <h1 id="《计算机世界》2005年5月16日文摘"><a href="#《计算机世界》2005年5月16日文摘" class="headerlink" title="《计算机世界》2005年5月16日文摘"></a>《计算机世界》2005年5月16日文摘</h1><p>A2《网络写手 “野花”香》<br>网络携手恰似莽莽原野上的液化。只要是棵草就要开花。<br>《IPTV仍是雾中花》<br>IPTV不会是下一个维纳斯吧？<br>A4《中国Linux产业战略联盟成立》<br>中科红旗、中标软件、新华科技、共创开源、拓林思、冲浪平台……方正、同方、神州龙芯、天融信、用友、金山、神码<br>A9《当IT企业遭遇“贫血症”》<br>实达系流传的比喻：实达集团是一个蓄水池，进水口只有实达外设一家，出水口则有多家。进少出多，不但实达集团早晚会被抽干，十大外设也会面临着血尽的尴尬。<br>A20《双核三大悬疑》<br>2005年5月11日64位AMD双核皓龙处理器的发布拉开了双核演义，以频率主导的处理器时代宣告结束，这是划时代的一年。<br>WindowsAMD64位操作系统证实发布了，微软表示，Windows2006将全面支持64位和多核技术。<br>B2《企业协作的好帮手：网志和维基》<br>C1《协同应用时机来临？》<br>D1《喜忧参半的现实》<br>普遍服务：英格兰的理想每头奶牛拥有自己的IP，中国农村的数字鸿沟……对于电信，普遍服务无利可图，就没有积极性。<br>NGN：IPTV，机会而已，诸如VoIP、VPN、内容传输、移动业务、传感器网络业务、数据通信业务、公共互联网接入业务，寻找杀手级应用吧～<br>3G：大局考虑，TD-SCDMA标准。电信产业的一次性成本很高，但是网络一旦建成，无论是否打电话，成本都是一样的，多增加一个用户，成本并不增加，边际成本几乎是零。<br>D27《黑客组织共计FireFox浏览器》</p>
 
       
     </div>
@@ -718,7 +562,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/315.html">
+    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/336.html">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -736,7 +580,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/mysay/315.html" class="post-title-link" itemprop="url">[转帖]Java正则表达式技巧总结</a>
+          <a href="/mysay/336.html" class="post-title-link" itemprop="url">核心人物的核心网络</a>
         </h2>
 
         <div class="post-meta-container">
@@ -747,85 +591,7 @@
       </span>
       <span class="post-meta-item-text">发表于</span>
 
-      <time title="创建时间：2005-04-26 20:36:22" itemprop="dateCreated datePublished" datetime="2005-04-26T20:36:22+08:00">2005-04-26</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/it/" itemprop="url" rel="index"><span itemprop="name">it</span></a>
-        </span>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <h1 id="转帖-Java正则表达式技巧总结"><a href="#转帖-Java正则表达式技巧总结" class="headerlink" title="[转帖]Java正则表达式技巧总结"></a>[转帖]Java正则表达式技巧总结</h1><p>[转帖]Java正则表达式技巧总结<br>这里我总结了一下正则表达式：<br>匹配中文字符的正则表达式： [\u4e00-\u9fa5]<br>匹配双字节字符(包括汉字在内)：[^\x00-\xff]<br>应用：计算字符串的长度（一个双字节字符长度计2，ASCII字符计1）<br>String.prototype.len&#x3D;function(){return this.replace([^\x00-\xff]&#x2F;g,”aa”).length;}<br>匹配空行的正则表达式：\n[\s| ]<em>\r<br>匹配HTML标记的正则表达式：&#x2F;&lt;(.*)&gt;.</em>&lt;/\1&gt;|&lt;(.<em>) /&gt;&#x2F;<br>匹配首尾空格的正则表达式：(^\s</em>)|(\s*$)<br>应用：javascript中没有像vbscript那样的trim函数，我们就可以利用这个表达式来实现，如下：<br>String.prototype.trim &#x3D; function()<br>{<br>return this.replace(&#x2F;(^\s*)|(\s*$)&#x2F;g, “”);<br>}<br>利用正则表达式分解和转换IP地址：<br>下面是利用正则表达式匹配IP地址，并将IP地址转换成对应数值的javascript程序：<br>function IP2V(ip)<br>{<br>re&#x3D;&#x2F;(\d+).(\d+).(\d+).(\d+)&#x2F;g &#x2F;&#x2F;匹配IP地址的正则表达式<br>if(re.test(ip))<br>{<br>return RegExp.$1<em>Math.pow(255,3))+RegExp.$2</em>Math.pow(255,2))+RegExp.$3<em>255+RegExp.$4</em>1<br>}<br>else<br>{<br>throw new Error(“Not a valid IP address!”)<br>}<br>}<br>不过上面的程序如果不用正则表达式，而直接用split函数来分解可能更简单，程序如下：<br>var ip&#x3D;”10.100.20.168”<br>ip&#x3D;ip.split(“.”)<br>alert(“IP值是：”+(ip[0]<em>255</em>255<em>255+ip[1]<em>255</em>255+ip[2]<em>255+ip[3]<em>1))<br>匹配Email地址的正则表达式：\w+([-+.]\w+)</em>@\w+([-.]\w+)</em>.\w+([-.]\w+)</em><br>匹配网址URL的正则表达式：http:&#x2F;&#x2F;([\w-]+.)+[\w-]+(&#x2F;[\w- .&#x2F;?%&amp;&#x3D;]<em>)?<br>我原来在CSDN上发贴寻求一个表达式来实现去除重复字符的方法，最终没有找到，这是我能想到的最简单的实现方法。思路是使用后向引用取出包括重复的字符，再以重复的字符建立第二个表达式，取到不重复的字符，两者串连。这个方法对于字符顺序有要求的字符串可能不适用。<br>得用正则表达式从URL地址中提取文件名的javascript程序，如下结果为page1<br>s&#x3D;”<a target="_blank" rel="noopener" href="http://www.9499.net/page1.htm%22;/">http://www.9499.net/page1.htm&quot;;\</a><br>s&#x3D;s.replace(&#x2F;(.</em>/){0,}([^.]+).*&#x2F;ig,”$2”)<br>alert(s)<br>利用正则表达式限制网页表单里的文本框输入内容：<br>用正则表达式限制只能输入中文：onkeyup&#x3D;”value&#x3D;value.replace(&#x2F;[^\u4E00-\u9FA5]&#x2F;g,’’)” onbeforepaste&#x3D;”clipboardData.setData(‘text’,clipboardData.getData(‘text’).replace(&#x2F;[^\u4E00-\u9FA5]&#x2F;g,’’))”<br>用正则表达式限制只能输入全角字符： onkeyup&#x3D;”value&#x3D;value.replace(&#x2F;[^\uFF00-\uFFFF]&#x2F;g,’’)” onbeforepaste&#x3D;”clipboardData.setData(‘text’,clipboardData.getData(‘text’).replace(&#x2F;[^\uFF00-\uFFFF]&#x2F;g,’’))”<br>用正则表达式限制只能输入数字：onkeyup&#x3D;”value&#x3D;value.replace(&#x2F;[^\d]&#x2F;g,’’) “onbeforepaste&#x3D;”clipboardData.setData(‘text’,clipboardData.getData(‘text’).replace(&#x2F;[^\d]&#x2F;g,’’))”<br>用正则表达式限制只能输入数字和英文：onkeyup&#x3D;”value&#x3D;value.replace(&#x2F;[\W]&#x2F;g,’’) “onbeforepaste&#x3D;”clipboardData.setData(‘text’,clipboardData.getData(‘text’).replace(&#x2F;[^\d]&#x2F;g,’’))”</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/313.html">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="木鱼精灵">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="木鱼琐语">
-      <meta itemprop="description" content="用自然码的系统管理员">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | 木鱼琐语">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/mysay/313.html" class="post-title-link" itemprop="url">只是想傻傻的坐在电脑旁</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2005-04-24 03:37:38" itemprop="dateCreated datePublished" datetime="2005-04-24T03:37:38+08:00">2005-04-24</time>
+      <time title="创建时间：2005-05-17 00:18:21" itemprop="dateCreated datePublished" datetime="2005-05-17T00:18:21+08:00">2005-05-17</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -847,7 +613,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <h1 id="只是想傻傻的坐在电脑旁"><a href="#只是想傻傻的坐在电脑旁" class="headerlink" title="只是想傻傻的坐在电脑旁"></a>只是想傻傻的坐在电脑旁</h1><p>其实没有目标，一点目标都没有。只是好久没有和自己对话了，没有和自己的心对话了。好久好久没主动联系过朋友们了，好像自己就消失在琐碎里一样，自己虽然还继续牵着宽带，但是和以前的网络生活却截然不同了。<br>呆坐着，也未必不好……<br>林清玄说：真正的特立独行是不随众的，独醒者心有独行，正如狮子独步于荒野，神雕孤飞于大漠。</p>
+          <h1 id="核心人物的核心网络"><a href="#核心人物的核心网络" class="headerlink" title="核心人物的核心网络"></a>核心人物的核心网络</h1><p>谈donews，不能不想到刘韧和keso；谈UUZone，不能不想到老冒；谈”周博通”，又不能不提提王翌；谈客齐集，不能不想到王建硕。<br>总有一个人在那里引导着舆论导向，潜移默化地宣传着。</p>
 
       
     </div>
@@ -874,7 +640,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/306.html">
+    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/335.html">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -892,7 +658,7 @@
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/mysay/306.html" class="post-title-link" itemprop="url">让IE默认Google搜索</a>
+          <a href="/mysay/335.html" class="post-title-link" itemprop="url">开源软件普及的尴尬</a>
         </h2>
 
         <div class="post-meta-container">
@@ -903,7 +669,7 @@
       </span>
       <span class="post-meta-item-text">发表于</span>
 
-      <time title="创建时间：2005-04-17 02:58:14" itemprop="dateCreated datePublished" datetime="2005-04-17T02:58:14+08:00">2005-04-17</time>
+      <time title="创建时间：2005-05-16 16:49:21" itemprop="dateCreated datePublished" datetime="2005-05-16T16:49:21+08:00">2005-05-16</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -925,7 +691,241 @@
     
     
     <div class="post-body" itemprop="articleBody">
-          <h1 id="让IE默认Google搜索"><a href="#让IE默认Google搜索" class="headerlink" title="让IE默认Google搜索"></a>让IE默认Google搜索</h1><p><a target="_blank" rel="noopener" href="http://www.google.com/google.reg/">http://www.google.com/google.reg\</a><br>把它导入注册表就可以了。<br><a target="_blank" rel="noopener" href="http://www.google.com/default.reg/">http://www.google.com/default.reg\</a><br>这个是还原的。<br>看看这个网址，在根下啊！绝对的体贴啊。</p>
+          <h1 id="开源软件普及的尴尬"><a href="#开源软件普及的尴尬" class="headerlink" title="开源软件普及的尴尬"></a>开源软件普及的尴尬</h1><p>作为技术人员，可能会偏好使用开源软件来建设单位的网站或者信息系统，但是实际上，很多时候会考虑很多其他问题，特别是在机关，选择原则几乎蜕变为：什么东西最贵用什么。这么考虑的实质是：我已经选择最好的了，出了问题绝对不是因为我的选择的问题。<br>比如架构网站的时候，如果A技术人员提出并采用了LAMP架构，B技术人员提出Windows+IIS+Oracle+Java，一旦除了问题，肯定会有人质问A：你为啥采用免费的，便宜没好货……但是绝对不会有人去质问B，因为质问者知道B的答案是：我已经选择最好的了，出了问题绝对不是因为我的选择的问题。这时候，虽然是同样的技术故障，却会导致不一样的结局。</p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/334.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="木鱼精灵">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="木鱼琐语">
+      <meta itemprop="description" content="用自然码的系统管理员">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 木鱼琐语">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mysay/334.html" class="post-title-link" itemprop="url">.cn、孙洁、国网、CNNIC</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2005-05-15 10:47:58" itemprop="dateCreated datePublished" datetime="2005-05-15T10:47:58+08:00">2005-05-15</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/domain/" itemprop="url" rel="index"><span itemprop="name">domain</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <h1 id="cn、孙洁、国网、CNNIC"><a href="#cn、孙洁、国网、CNNIC" class="headerlink" title=".cn、孙洁、国网、CNNIC"></a>.cn、孙洁、国网、CNNIC</h1><p>但凡对.cn域名稍微感兴趣的人可能都比较熟悉孙洁这个人，或者这个标志——因为大家检索欲注册域名的时候，这个名字频繁出现。据坊间传言，此人（或者北京国网信息有限责任公司）拥有2000多的域名（<a target="_blank" rel="noopener" href="http://www.yesky.com/20010119/156267.shtml">天极</a>和<a target="_blank" rel="noopener" href="http://tech.sina.com.cn/internet/china/2000-06-21/28731.shtml">新浪</a>都有报道），传言说此公司和CNNIC有什么不可告人的秘密（诸如分成）之说无据可考，也不敢轻信，但是越来越多的.cn的报道让人……比如<a target="_blank" rel="noopener" href="http://tech.sina.com.cn/i/2005-04-28/0716596157.shtml">《巨兽网中国受困CN域名》</a>，如果说孙洁是通过正常程序注册，那么CNNIC在管理上对这种域名投机的行为是否应该管理？所谓的域名保护成为一个人的保护。如果孙洁是通过不正常程序注册来敛财，那国家相关部门是否应该介入？<br>敛财很容易，投资也很有回报，不是么？Google不就是花大价钱购买了google.com.cn和google.cn么？</p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/333.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="木鱼精灵">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="木鱼琐语">
+      <meta itemprop="description" content="用自然码的系统管理员">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 木鱼琐语">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mysay/333.html" class="post-title-link" itemprop="url">今天第一次上车</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2005-05-14 23:11:52" itemprop="dateCreated datePublished" datetime="2005-05-14T23:11:52+08:00">2005-05-14</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/mysay/" itemprop="url" rel="index"><span itemprop="name">mysay</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <h1 id="今天第一次上车"><a href="#今天第一次上车" class="headerlink" title="今天第一次上车"></a>今天第一次上车</h1><p>虽然在驾校报名都一个多月了，今天才是第一次上车，还不错，感觉很好。</p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/332.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="木鱼精灵">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="木鱼琐语">
+      <meta itemprop="description" content="用自然码的系统管理员">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 木鱼琐语">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mysay/332.html" class="post-title-link" itemprop="url">夜深了，在网上逛了一会儿</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2005-05-13 01:43:46" itemprop="dateCreated datePublished" datetime="2005-05-13T01:43:46+08:00">2005-05-13</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/mysay/" itemprop="url" rel="index"><span itemprop="name">mysay</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <h1 id="夜深了，在网上逛了一会儿"><a href="#夜深了，在网上逛了一会儿" class="headerlink" title="夜深了，在网上逛了一会儿"></a>夜深了，在网上逛了一会儿</h1><p>连宋大陆行、清华校长不识字、中国教育、人民币升值、房价……</p>
 
       
     </div>
@@ -945,7 +945,7 @@
 
 
   <nav class="pagination">
-    <a class="extend prev" rel="prev" title="上一页" aria-label="上一页" href="/page/102/"><i class="fa fa-angle-left"></i></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/102/">102</a><span class="page-number current">103</span><a class="page-number" href="/page/104/">104</a><span class="space">&hellip;</span><a class="page-number" href="/page/125/">125</a><a class="extend next" rel="next" title="下一页" aria-label="下一页" href="/page/104/"><i class="fa fa-angle-right"></i></a>
+    <a class="extend prev" rel="prev" title="上一页" aria-label="上一页" href="/page/102/"><i class="fa fa-angle-left"></i></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/102/">102</a><span class="page-number current">103</span><a class="page-number" href="/page/104/">104</a><span class="space">&hellip;</span><a class="page-number" href="/page/127/">127</a><a class="extend next" rel="next" title="下一页" aria-label="下一页" href="/page/104/"><i class="fa fa-angle-right"></i></a>
   </nav>
 
 </div>
@@ -956,7 +956,7 @@
 
   <div class="copyright">
     &copy; 
-    <span itemprop="copyrightYear">2026</span>
+    <span itemprop="copyrightYear">2027</span>
     <span class="with-love">
       <i class="fa fa-heart"></i>
     </span>
