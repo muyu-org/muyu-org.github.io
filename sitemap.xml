@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://blog.muyu.org/2027/typecho2hexo.html</loc>
+    
+    <lastmod>2027-01-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://blog.muyu.org/2026/ai-work.html</loc>
     
     <lastmod>2026-12-31</lastmod>
@@ -11746,6 +11755,20 @@
   
   <url>
     <loc>https://blog.muyu.org/tags/%E5%93%B2%E5%AD%A6%E4%BA%BA%E7%94%9F/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.muyu.org/tags/Typecho/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blog.muyu.org/tags/Hexo/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>

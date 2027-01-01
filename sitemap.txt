@@ -1,3 +1,4 @@
+https://blog.muyu.org/2027/typecho2hexo.html
 https://blog.muyu.org/2026/ai-work.html
 https://blog.muyu.org/2026/jidian.html
 https://blog.muyu.org/2026/re-directs.html
@@ -1304,6 +1305,8 @@ https://blog.muyu.org/1999/xie-hui.html
 https://blog.muyu.org/
 https://blog.muyu.org/tags/%E6%97%A0%E9%99%90%E8%BD%AC%E8%BD%BD/
 https://blog.muyu.org/tags/%E5%93%B2%E5%AD%A6%E4%BA%BA%E7%94%9F/
+https://blog.muyu.org/tags/Typecho/
+https://blog.muyu.org/tags/Hexo/
 https://blog.muyu.org/categories/mysay/
 https://blog.muyu.org/categories/it/
 https://blog.muyu.org/categories/article/

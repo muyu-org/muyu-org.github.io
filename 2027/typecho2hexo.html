@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"blog.muyu.org","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="2027年元旦，完成了今年的第一个AI编程任务：将Typecho数据库的Blog，逐篇转换为单文件的Markdown格式的Blog，方便Hexo使用。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="从 Typecho 到 Hexo：一次博客数据迁移的记录">
+<meta property="og:url" content="https://blog.muyu.org/2027/typecho2hexo.html">
+<meta property="og:site_name" content="木鱼琐语">
+<meta property="og:description" content="2027年元旦，完成了今年的第一个AI编程任务：将Typecho数据库的Blog，逐篇转换为单文件的Markdown格式的Blog，方便Hexo使用。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2027-01-01T12:00:00.000Z">
+<meta property="article:modified_time" content="2027-01-01T12:00:00.000Z">
+<meta property="article:author" content="木鱼精灵">
+<meta property="article:tag" content="Hexo">
+<meta property="article:tag" content="Typecho">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://blog.muyu.org/2027/typecho2hexo">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://blog.muyu.org/2027/typecho2hexo.html","path":"/2027/typecho2hexo.html","title":"从 Typecho 到 Hexo：一次博客数据迁移的记录"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>从 Typecho 到 Hexo：一次博客数据迁移的记录 | 木鱼琐语</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">木鱼琐语</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">木鱼精灵的Blog</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E9%83%A8%E5%88%86-%E6%A3%80%E7%B4%A2%E8%B5%84%E6%96%99"><span class="nav-number">1.</span> <span class="nav-text">第一部分 检索资料</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-number">1.1.</span> <span class="nav-text">背景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%B3%E9%94%AE%E6%B3%A8%E6%84%8F%E7%82%B9"><span class="nav-number">1.2.</span> <span class="nav-text">关键注意点</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B7%A5%E5%85%B7%E6%96%B9%E6%A1%88%E5%AF%B9%E6%AF%94"><span class="nav-number">1.3.</span> <span class="nav-text">工具方案对比</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Python-%E6%8A%80%E6%9C%AF%E6%A0%88"><span class="nav-number">1.3.1.</span> <span class="nav-text">Python 技术栈</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#PHP-%E6%8A%80%E6%9C%AF%E6%A0%88"><span class="nav-number">1.3.2.</span> <span class="nav-text">PHP 技术栈</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%80%89%E6%8B%A9%E5%BB%BA%E8%AE%AE"><span class="nav-number">1.4.</span> <span class="nav-text">选择建议</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%87%AA%E8%A1%8C%E7%BC%96%E5%86%99%E8%84%9A%E6%9C%AC%E7%9A%84%E6%A0%B8%E5%BF%83%E9%80%BB%E8%BE%91"><span class="nav-number">1.5.</span> <span class="nav-text">自行编写脚本的核心逻辑</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%93%8D%E4%BD%9C%E5%89%8D%E6%8F%90%E9%86%92"><span class="nav-number">1.6.</span> <span class="nav-text">操作前提醒</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E9%83%A8%E5%88%86-AI%E7%BC%96%E7%A8%8B"><span class="nav-number">2.</span> <span class="nav-text">第二部分 AI编程</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Typecho%E7%9A%84%E6%96%87%E7%AB%A0%E5%88%B0%E5%BA%95%E5%AD%98%E5%9C%A8%E5%93%AA"><span class="nav-number">2.1.</span> <span class="nav-text">Typecho的文章到底存在哪</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Front-Matter-%E6%80%8E%E4%B9%88%E6%98%A0%E5%B0%84"><span class="nav-number">2.2.</span> <span class="nav-text">Front Matter 怎么映射</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%84%9A%E6%9C%AC%E5%86%99%E5%A5%BD%E4%BA%86%EF%BC%8C%E8%BF%9E%E4%B8%8D%E4%B8%8A%E5%BA%93"><span class="nav-number">2.3.</span> <span class="nav-text">脚本写好了，连不上库</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8D%A2%E4%B8%AA%E6%80%9D%E8%B7%AF%EF%BC%9A%E8%AE%A9%E8%BD%AC%E6%8D%A2%E5%9C%A8%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%9C%AC%E6%9C%BA%E5%8F%91%E7%94%9F"><span class="nav-number">2.4.</span> <span class="nav-text">换个思路：让转换在服务器本机发生</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9E%E8%B7%91%E4%B8%8E%E6%A0%B8%E5%AF%B9"><span class="nav-number">2.5.</span> <span class="nav-text">实跑与核对</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%87%A0%E4%BB%B6%E5%80%BC%E5%BE%97%E8%AE%B0%E7%9A%84%E4%BA%8B"><span class="nav-number">2.6.</span> <span class="nav-text">几件值得记的事</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">木鱼精灵</p>
+  <div class="site-description" itemprop="description">用自然码的系统管理员</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">1301</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">6</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">4</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="cc-license animated" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/zh-CN" class="cc-opacity" rel="noopener" target="_blank"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by_nc_sa.svg" alt="Creative Commons"></a>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/2027/typecho2hexo.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="木鱼精灵">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="木鱼琐语">
+      <meta itemprop="description" content="用自然码的系统管理员">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="从 Typecho 到 Hexo：一次博客数据迁移的记录 | 木鱼琐语">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          从 Typecho 到 Hexo：一次博客数据迁移的记录
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2027-01-01 20:00:00" itemprop="dateCreated datePublished" datetime="2027-01-01T20:00:00+08:00">2027-01-01</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/domain/" itemprop="url" rel="index"><span itemprop="name">domain</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>2027年元旦，完成了今年的第一个AI编程任务：将Typecho数据库的Blog，逐篇转换为单文件的Markdown格式的Blog，方便Hexo使用。</p>
+<span id="more"></span>
+
+<h1 id="第一部分-检索资料"><a href="#第一部分-检索资料" class="headerlink" title="第一部分 检索资料"></a>第一部分 检索资料</h1><h2 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h2><p>将 Typecho 博客数据转换为 Markdown 单篇文件，并迁移至 Hexo 静态博客。核心需求是保留文章内容、分类标签、图片等元数据，同时处理 Typecho 特有的格式标记。</p>
+<h2 id="关键注意点"><a href="#关键注意点" class="headerlink" title="关键注意点"></a>关键注意点</h2><ul>
+<li><strong>正文标记清理</strong>：Typecho 的 Markdown 正文开头通常带有 <code>&lt;!--markdown--&gt;</code> 注释标记，导出后需移除，否则可能影响 Hexo 渲染。</li>
+<li><strong>图片与附件</strong>：Typecho 图片存放在 <code>usr/uploads/</code> 目录，转换脚本一般不会自动搬运物理文件，需手动复制到 Hexo 的 <code>source</code> 目录并确保路径匹配。</li>
+<li><strong>分类与标签</strong>：需关联 <code>relationships</code> 和 <code>metas</code> 表查询，部分工具支持自动迁移。</li>
+<li><strong>草稿与修订</strong>：只导出 <code>type=&#39;post&#39;</code> 且 <code>status=&#39;publish&#39;</code> 的记录，避免混入草稿。</li>
+<li><strong>评论数据</strong>：Hexo 原生不支持评论，需借助第三方服务（如 Valine、Disqus），并可能需要单独转换脚本。</li>
+<li><strong>链接一致性</strong>：若需保持 URL 不变，需调整 Hexo 的 <code>permalink</code> 规则与 Typecho 固定链接结构一致。</li>
+</ul>
+<h2 id="工具方案对比"><a href="#工具方案对比" class="headerlink" title="工具方案对比"></a>工具方案对比</h2><h3 id="Python-技术栈"><a href="#Python-技术栈" class="headerlink" title="Python 技术栈"></a>Python 技术栈</h3><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Typecho2Hexo-Mod</strong></td>
+<td>功能较完整，支持分类标签迁移、封面插入、旧永久链接 ID 迁移（需配合 <code>hexo-abbrlink</code> 插件），使用 <code>pymysql</code> 驱动</td>
+</tr>
+<tr>
+<td><strong>typecho-to-markdown</strong></td>
+<td>轻量，自动生成 YAML Front-matter，标题转拼音 slug，智能提取摘要与标签，图片 HTML 转 Markdown 语法</td>
+</tr>
+</tbody></table>
+<h3 id="PHP-技术栈"><a href="#PHP-技术栈" class="headerlink" title="PHP 技术栈"></a>PHP 技术栈</h3><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>TypechoToHexo</strong></td>
+<td>功能最全，支持文章、分类标签、图片（可下载网络图片并替换链接）乃至评论迁移为 Valine 格式。需从 phpMyAdmin 导出数据表为 JSON，复制 <code>usr/uploads</code> 目录后运行 <code>php post.php</code></td>
+</tr>
+<tr>
+<td><strong>typecho2Hexo</strong></td>
+<td>经典脚本，修改 <code>converter.php</code> 数据库配置后执行 <code>php converter.php</code> 生成 Markdown</td>
+</tr>
+<tr>
+<td><strong>Typecho-Bulk-Export-To-MD</strong></td>
+<td>纯 PHP 轻量脚本，专注批量导出 Markdown</td>
+</tr>
+<tr>
+<td><strong>MarkdownExporter</strong></td>
+<td>Typecho 插件，支持 MySQL 和 SQLite，后台勾选文章批量导出 <code>.md</code> 文件或压缩包</td>
+</tr>
+<tr>
+<td><strong>ArticleMarkdownBackup</strong></td>
+<td>Typecho 备份插件，附带 HTML 转 Markdown 功能</td>
+</tr>
+</tbody></table>
+<h2 id="选择建议"><a href="#选择建议" class="headerlink" title="选择建议"></a>选择建议</h2><ul>
+<li><strong>希望尽可能保留原有数据</strong>（分类、标签、图片、旧链接）：优先尝试 <strong>TypechoToHexo</strong>（PHP）或 <strong>Typecho2Hexo-Mod</strong>（Python）。</li>
+<li><strong>只需快速导出正文</strong>：<code>typecho2Hexo</code> 或 <code>MarkdownExporter</code> 插件更简单。</li>
+<li><strong>无需编程</strong>：<code>typecho-archive</code> 桌面工具支持读取 <code>.dat</code> 备份文件，界面中单篇另存为带 Front-matter 的 Markdown。</li>
+</ul>
+<h2 id="自行编写脚本的核心逻辑"><a href="#自行编写脚本的核心逻辑" class="headerlink" title="自行编写脚本的核心逻辑"></a>自行编写脚本的核心逻辑</h2><p>Typecho 文章存储在 <code>typecho_contents</code> 表，关键字段：<code>title</code>、<code>text</code>（正文）、<code>created</code>（Unix 时间戳）、<code>slug</code>、<code>type</code>（<code>post</code> 为文章）。</p>
+<ol>
+<li>查询 <code>type = &#39;post&#39;</code> 且 <code>status = &#39;publish&#39;</code> 的记录。</li>
+<li>清理正文开头的 <code>&lt;!--markdown--&gt;</code> 标记。</li>
+<li>拼接 YAML Front-matter（标题、日期、slug）。</li>
+<li>每篇文章写入独立 <code>.md</code> 文件。</li>
+</ol>
+<h2 id="操作前提醒"><a href="#操作前提醒" class="headerlink" title="操作前提醒"></a>操作前提醒</h2><p>部分老脚本可能因 Typecho 版本更新存在兼容性问题，操作前建议先备份数据库。Typecho 后台“备份”生成的 <code>.dat</code> 是二进制格式，不能直接转 Markdown，需用专用工具解析。</p>
+<h1 id="第二部分-AI编程"><a href="#第二部分-AI编程" class="headerlink" title="第二部分 AI编程"></a>第二部分 AI编程</h1><h2 id="Typecho的文章到底存在哪"><a href="#Typecho的文章到底存在哪" class="headerlink" title="Typecho的文章到底存在哪"></a>Typecho的文章到底存在哪</h2><p>Typecho 的数据库设计很紧凑：文章、独立页面、附件、草稿全部挤在一张 <code>typecho_contents</code> 表里，靠 <code>type</code> 字段区分（<code>post</code> &#x2F; <code>page</code> &#x2F; <code>attachment</code> &#x2F; <code>post_draft</code>），<code>status</code> 字段再分公开、私密、隐藏、待审。正文在 <code>text</code> 字段，Markdown 写的文章开头会带一个 <code>&lt;!--markdown--&gt;</code> 标记，转换时要先剥掉。</p>
+<p>分类和标签不在正文表：<code>typecho_metas</code> 存分类与标签本体（<code>type=&#39;category&#39;</code> 或 <code>&#39;tag&#39;</code>），<code>typecho_relationships</code> 是一张 cid—mid 的多对多关系表。作者则在 <code>typecho_users</code>，通过 <code>authorId</code> 关联。</p>
+<p>搞清这一点，导出逻辑就简单了：<code>contents</code> 主查询一次，<code>relationships join metas</code> 一次，在内存里按 cid 归组即可，几千篇也不必逐条查库。</p>
+<h2 id="Front-Matter-怎么映射"><a href="#Front-Matter-怎么映射" class="headerlink" title="Front Matter 怎么映射"></a>Front Matter 怎么映射</h2><p>Hexo 的 YAML Front Matter 九个字段：</p>
+<table>
+<thead>
+<tr>
+<th>Hexo</th>
+<th>Typecho来源</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>title</td>
+<td><code>contents.title</code></td>
+</tr>
+<tr>
+<td>abbrlink</td>
+<td><code>contents.slug</code>（解码后取用，空则回退 cid）</td>
+</tr>
+<tr>
+<td>permalink</td>
+<td><code>/{created 年份}/{slug}.html</code></td>
+</tr>
+<tr>
+<td>author</td>
+<td>固定「木鱼精灵」</td>
+</tr>
+<tr>
+<td>date</td>
+<td><code>contents.created</code></td>
+</tr>
+<tr>
+<td>updated</td>
+<td><code>contents.modified</code>（不大于 created 时回退）</td>
+</tr>
+<tr>
+<td>aliases</td>
+<td>固定空数组</td>
+</tr>
+<tr>
+<td>categories</td>
+<td>分类的 <code>slug</code></td>
+</tr>
+<tr>
+<td>tags</td>
+<td>标签的 <code>name</code></td>
+</tr>
+</tbody></table>
+<p>第一版方案是用 <code>cid</code> 当 abbrlink、permalink 固定 <code>/mysay/{cid}.html</code>、分类取中文名，这是早期Wordpress的风格，弃用。</p>
+<p>第二版改成了现在这套：abbrlink 直接沿用原站 slug，permalink 用「年份 + slug」；分类取 slug，是为了和 Hexo 目录里既有的英文分类（mysay、it、repost）对齐；标签取 name，标签是给人看的，保留原文即可。</p>
+<h2 id="脚本写好了，连不上库"><a href="#脚本写好了，连不上库" class="headerlink" title="脚本写好了，连不上库"></a>脚本写好了，连不上库</h2><p>先用 Python 写了个版本，pymysql 直连。</p>
+<p>本地一运行，超时。</p>
+<p>ping 得通，22 端口通、80 端口通，就 3306 不通——服务器的安全组没放行。折腾了一轮也没打通，索性不折腾了。</p>
+<h2 id="换个思路：让转换在服务器本机发生"><a href="#换个思路：让转换在服务器本机发生" class="headerlink" title="换个思路：让转换在服务器本机发生"></a>换个思路：让转换在服务器本机发生</h2><p>数据库只认本机，那就把脚本搬到服务器上跑。把 Python 版改写成 PHP（服务器上有现成环境），PDO 走 localhost 回环，3306 开不开放根本无所谓。逻辑与 Python 版逐条对齐。</p>
+<h2 id="实跑与核对"><a href="#实跑与核对" class="headerlink" title="实跑与核对"></a>实跑与核对</h2><p>一次跑通。</p>
+<p>之后按需要做了两次完善。</p>
+<ul>
+<li>一是按公开性分目录：公开的进 <code>post/hexo/</code>，其他的进 <code>post/hexo_private/</code>——判定要同时看 <code>status</code> 和 <code>type</code>，因为草稿的 status 也可能是 <code>publish</code>。</li>
+<li>二是给未设分类的文章加了默认分类 <code>mysay</code>。</li>
+</ul>
+<p>最后拿导出的文件逐篇核对：字段顺序、permalink 与「年份&#x2F;abbrlink」的一致性、时间逻辑、文件名对应、markdown 标记是否剥离干净，全部通过。</p>
+<h2 id="几件值得记的事"><a href="#几件值得记的事" class="headerlink" title="几件值得记的事"></a>几件值得记的事</h2><ul>
+<li><code>typecho_metas</code> 的 type 实际值是 <code>tag</code>（单数），不是 <code>tags</code>。现成的转换脚本里有写错的，照抄会丢标签。</li>
+<li><code>created</code> &#x2F; <code>modified</code> 是 UTC 时间戳，展示要加 8 小时；permalink 的年份也必须取换算后的年份，跨年那天的文章会差一年。</li>
+<li><code>slug</code> 不唯一也能为空：abbrlink 要查重，重复的加 <code>-cid</code> 后缀，空值回退 cid。</li>
+<li>用标题当文件名，重名就会互相覆盖——用 slug 或 cid 命名。</li>
+<li>导出的 <code>post/</code> 目录和转换脚本别留在网站根下：私密文章会被公网直接下载。落盘、打包、下载，然后删掉。</li>
+</ul>
+<p>这篇Blog本身就是这次迁移的产物：它的 Front Matter 是转换脚本按同一套映射生成的。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>原作者： </strong>木鱼精灵
+  </li>
+  <li class="post-copyright-link">
+      <strong>本文链接：</strong>
+      <a href="https://blog.muyu.org/2027/typecho2hexo.html" title="从 Typecho 到 Hexo：一次博客数据迁移的记录">https://blog.muyu.org/2027/typecho2hexo.html</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/zh-CN" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/Typecho/" rel="tag"># Typecho</a>
+              <a href="/tags/Hexo/" rel="tag"># Hexo</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/jidian.html" rel="prev" title="奇点前夜">
+                  <i class="fa fa-angle-left"></i> 奇点前夜
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2027</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">木鱼精灵</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

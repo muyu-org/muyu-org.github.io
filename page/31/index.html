@@ -132,7 +132,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">1300</span>
+          <span class="site-state-item-count">1301</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
@@ -143,7 +143,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-count">4</span>
         <span class="site-state-item-name">标签</span></a>
       </div>
   </nav>
@@ -163,6 +163,84 @@
     </div>
 
     <div class="main-inner index posts-expand">
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/1524.html">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="木鱼精灵">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="木鱼琐语">
+      <meta itemprop="description" content="用自然码的系统管理员">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 木鱼琐语">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/mysay/1524.html" class="post-title-link" itemprop="url">预防WinXP下IDE由DMA传输模式被改为PIO模式</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2009-11-12 12:20:58" itemprop="dateCreated datePublished" datetime="2009-11-12T12:20:58+08:00">2009-11-12</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/mysay/" itemprop="url" rel="index"><span itemprop="name">mysay</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <h1 id="预防WinXP下IDE由DMA传输模式被改为PIO模式"><a href="#预防WinXP下IDE由DMA传输模式被改为PIO模式" class="headerlink" title="预防WinXP下IDE由DMA传输模式被改为PIO模式"></a>预防WinXP下IDE由DMA传输模式被改为PIO模式</h1><p>症状：<br>计算机启动和使用速度慢，硬盘传输率仅为3M<br>设备管理器-&gt;主要IDE通道-&gt;高级设置-&gt;当前传送模式为：PIO模式，且无法手工变更回DMA模式。<br>原因：<br>WindowsIDE&#x2F;ATAPI连接埠的驱动程序(Atapi.sys)总共收到累积六次的逾时或循环冗余核对(CRC，CyclicalRedundancyCheck)错误之后，驱动程序会降低通讯速度(传输模式)，从最快速的直接记忆体存取(DMA，DirectMemoryAccess)模式，逐渐降低DMA模式的速度。如果驱动程式持续收到逾时或CRC错误，最后，驱动程式会让传输模式降低至最低速的模式(PIO模式)。<br>预防方式：<br>改变策略，在【连续】发生六次逾时或CRC错误之后，才会降低传输模式，而非逾时或CRC错误【累积】发生六次之后。<br>更改主要IDE通道<br>1.按一下[开始]，再按一下[执行]，输入regedit，然后按一下[确定]。<br>2.在登录中找到并按一下下列机码：HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class{4D36E96A-E325-11CE-BFC1-08002BE10318}001<br>3.在[编辑]功能表上，指向[新增]，再按一下[DWORD值]。<br>4.输入ResetErrorCountersOnSuccess，再按下ENTER。<br>5.按一下[编辑]功能表上的[修改]。<br>6.输入1，然后按一下[确定]。<br>如果要验证您是否找到正确的子机码，请确认子机码的DriverDesc值包含「主要IDE通道」的字串值，或「次要IDE通道」的字串值。<br>已发生时改进方式:<br>如果磁碟机目前的传输模式已被WinXP改为「PIO模式」则同样以”登录编辑程式”，找寻同一机码HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class{4D36E96A-E325-11CE-BFC1-08002BE10318}并在其下0001或0002中找到下列字串MasterIdDataChecksumorSlaveIdDataChecksum将它删除，重开机后，windows会重新计算CRC错误累积次数，再于”装置管理员”检视此磁碟机所连接的IDE通道是否已改回DMA模式，如不是，此时应可手动更改回DMA模式，把它改回DMA吧！让你的windows重新起飞！<br>后记：Windows不会无缘无故的强制硬盘工作中PIO模式的，既然出现了CRC错误，请用HDDScan检查一下硬盘，一般来讲，硬盘应该有问题了。</p>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
 
     
 
@@ -873,89 +951,8 @@
 
 
 
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://blog.muyu.org/mysay/1471.html">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="木鱼精灵">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="木鱼琐语">
-      <meta itemprop="description" content="用自然码的系统管理员">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | 木鱼琐语">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/mysay/1471.html" class="post-title-link" itemprop="url">爱</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2009-09-30 16:03:12" itemprop="dateCreated datePublished" datetime="2009-09-30T16:03:12+08:00">2009-09-30</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分类于</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/mysay/" itemprop="url" rel="index"><span itemprop="name">mysay</span></a>
-        </span>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <h1 id="爱"><a href="#爱" class="headerlink" title="爱"></a>爱</h1><blockquote>
-<p>无论你有多么不好，也许还是有爱你的人。<br>无论你有多么好，也许还是有不爱你的人。</p>
-</blockquote>
-<p>偶然看见这句话，心底有种淡淡的感觉，特别是在生死面前，爱恨往往变得更加浓烈。有很多人为了认为很重要的东西死生以赴，然而却恰恰忽视了最重要的东西。比如那梦想大燕复国的痴汉，辜负着窈窕淑女的爱慕；豪杰如乔峰者，却享受着副帮主夫人的仇恨。<br>人生有很多事情说不清楚，但人生匆匆，很多事情都应该趁早，不要留下遗憾。<br>——在60年国庆前，胡乱涂写，自己都不知所云。</p>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
   <nav class="pagination">
-    <a class="extend prev" rel="prev" title="上一页" aria-label="上一页" href="/page/30/"><i class="fa fa-angle-left"></i></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/30/">30</a><span class="page-number current">31</span><a class="page-number" href="/page/32/">32</a><span class="space">&hellip;</span><a class="page-number" href="/page/130/">130</a><a class="extend next" rel="next" title="下一页" aria-label="下一页" href="/page/32/"><i class="fa fa-angle-right"></i></a>
+    <a class="extend prev" rel="prev" title="上一页" aria-label="上一页" href="/page/30/"><i class="fa fa-angle-left"></i></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/30/">30</a><span class="page-number current">31</span><a class="page-number" href="/page/32/">32</a><span class="space">&hellip;</span><a class="page-number" href="/page/131/">131</a><a class="extend next" rel="next" title="下一页" aria-label="下一页" href="/page/32/"><i class="fa fa-angle-right"></i></a>
   </nav>
 
 </div>
